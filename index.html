@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sports Schedule - next 7 days</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#e9eef2;--card:#fff;--ink:#14212b;--mute:#566773;--line:#cbd5dc;
+  --live:#b3261e;--live-glow:rgba(179,38,30,.18);
+  --good:#106b2c;--glow:#35e06a;--tint:#d5f2dc;
+  --orange:#9a4a00;--oglow:#ff9d2e;--otint:#ffe8cf;
+  --gold:#b8860b;--gold-tint:rgba(184,134,11,.12);
+  --must-bg:repeating-linear-gradient(-45deg,#fff3f2 0 12px,#ffe0dc 12px 24px);
+  --must-border:#c62828;
+  --btn-hover:#f1f5f8;--shadow:0 4px 16px rgba(0,0,0,.06);
+  --today-bg:rgba(255,255,255,.55);--sticky-bg:rgba(233,238,242,.88);
+  --hero-bg:repeating-linear-gradient(-45deg,rgba(255,255,255,.03) 0 12px,transparent 12px 24px),
+    radial-gradient(circle at 12% 18%,rgba(53,224,106,.22),transparent 42%),
+    radial-gradient(circle at 88% 12%,rgba(255,157,46,.22),transparent 40%),
+    linear-gradient(135deg,#0f2027 0%,#203a43 52%,#1c3144 100%);
+  --hero-ink:#ffffff;--hero-mute:#c7d6e0;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --bg:#101a22;--card:#1a2832;--ink:#edf3f6;--mute:#9db0bc;--line:#30434f;
+    --live:#ff8178;--live-glow:rgba(255,129,120,.22);
+    --good:#63e68a;--tint:#163824;--orange:#ffb45c;--otint:#3a2814;
+    --gold:#e5b94c;--gold-tint:rgba(229,185,76,.14);
+    --must-bg:repeating-linear-gradient(-45deg,#2a1618 0 12px,#3d1d21 12px 24px);
+    --must-border:#ff6b6b;
+    --btn-hover:#243645;--shadow:0 6px 20px rgba(0,0,0,.28);
+    --today-bg:rgba(26,40,50,.55);--sticky-bg:rgba(16,26,34,.88);
+  }
+}
+
+/* Theme: Under the Lights */
+body[data-theme="lights"]{
+  color-scheme:dark;
+  --bg:#090d14;--card:#111927;--ink:#eaf4ff;--mute:#8ca4c0;--line:#22334d;
+  --live:#00e5ff;--live-glow:rgba(0,229,255,.26);
+  --good:#64ffda;--glow:#00ffd5;--tint:#0c2d2e;
+  --orange:#c6ff00;--oglow:#c6ff00;--otint:#1f2b0d;
+  --gold:#ffd740;--gold-tint:rgba(255,215,64,.14);
+  --must-bg:repeating-linear-gradient(-45deg,#23111c 0 12px,#38172b 12px 24px);
+  --must-border:#ff4d7d;
+  --btn-hover:#19263b;--shadow:0 8px 24px rgba(0,0,0,.45);
+  --today-bg:rgba(17,25,39,.72);--sticky-bg:rgba(9,13,20,.88);
+  --hero-bg:repeating-linear-gradient(-45deg,rgba(0,229,255,.04) 0 12px,transparent 12px 24px),
+    radial-gradient(circle at 14% 20%,rgba(0,229,255,.28),transparent 42%),
+    radial-gradient(circle at 86% 18%,rgba(198,255,0,.2),transparent 40%),
+    linear-gradient(135deg,#05080f 0%,#0d1b2a 55%,#091420 100%);
+}
+
+/* Theme: Championship Gold */
+body[data-theme="gold"]{
+  color-scheme:light;
+  --bg:#f5efe4;--card:#fffdf8;--ink:#2b2118;--mute:#6f5f4e;--line:#d8ccb8;
+  --live:#9e2a2b;--live-glow:rgba(158,42,43,.2);
+  --good:#2d6a4f;--glow:#52b788;--tint:#e6f4ec;
+  --orange:#a66300;--oglow:#e09f3e;--otint:#faefd9;
+  --gold:#b08926;--gold-tint:rgba(176,137,38,.16);
+  --must-bg:repeating-linear-gradient(-45deg,#fff5ea 0 12px,#f9e1c4 12px 24px);
+  --must-border:#9e2a2b;
+  --btn-hover:#efe7d6;--shadow:0 6px 18px rgba(43,33,24,.1);
+  --today-bg:rgba(255,253,248,.68);--sticky-bg:rgba(245,239,228,.9);
+  --hero-bg:repeating-linear-gradient(-45deg,rgba(255,255,255,.04) 0 12px,transparent 12px 24px),
+    radial-gradient(circle at 15% 15%,rgba(224,159,62,.32),transparent 44%),
+    radial-gradient(circle at 85% 20%,rgba(158,42,43,.24),transparent 42%),
+    linear-gradient(135deg,#2b2118 0%,#3d2f22 55%,#1f1812 100%);
+  --hero-ink:#fdf8ef;--hero-mute:#e2d4be;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:20px;background:var(--bg);color:var(--ink);font:16px/1.4 "Segoe UI",system-ui,sans-serif;transition:background .2s,color .2s}
+main{max-width:1100px;margin:auto}
+h2{margin:32px 0 10px;padding-bottom:4px;border-bottom:3px solid var(--ink);scroll-margin-top:64px}
+h3{margin:18px 0 8px;font-size:1rem;color:var(--mute)}
+p{margin:4px 0;color:var(--mute)}
+
+/* Header */
+.hero{
+  position:relative;overflow:hidden;
+  background:var(--hero-bg);
+  color:var(--hero-ink);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:16px;
+  padding:22px 24px;
+  margin-bottom:14px;
+  box-shadow:0 12px 30px rgba(10,20,28,.24);
+}
+.hero-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.hero h1{margin:0;font-size:1.85rem;letter-spacing:-0.02em;line-height:1.2;color:var(--hero-ink)}
+.mode-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mode-btn{
+  font:inherit;font-size:.78rem;font-weight:600;
+  padding:5px 10px;border-radius:999px;cursor:pointer;
+  background:rgba(255,255,255,.12);color:var(--hero-ink);
+  border:1px solid rgba(255,255,255,.24);transition:background .15s;
+}
+.mode-btn:hover{background:rgba(255,255,255,.22)}
+.mode-btn.active{background:#fff;color:#14212b;border-color:#fff}
+#updated{
+  display:inline-block;margin:8px 0 14px;padding:2px 8px;border-radius:6px;
+  font-size:.9rem;color:var(--hero-mute);transition:background .4s,color .4s;
+}
+#updated.flash{background:rgba(53,224,106,.28);color:#fff}
+
+.bar{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch;margin:0 0 14px}
+.btn-stack{display:flex;flex-direction:column;gap:8px;min-width:165px}
+button{font:inherit;font-size:.92rem;font-weight:600;padding:8px 14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+button:hover{background:var(--btn-hover);border-color:var(--mute)}
+button:active{transform:translateY(1px)}
+.legend{flex:1 1 420px;display:flex;flex-wrap:wrap;align-content:center;gap:6px 18px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(255,255,255,.94);color:#14212b;padding:10px 14px;font-size:.85rem}
+@media(prefers-color-scheme:dark){.legend{background:rgba(20,33,43,.88);color:#edf3f6}}
+body[data-theme="lights"] .legend{background:rgba(17,25,39,.9);color:#eaf4ff}
+body[data-theme="gold"] .legend{background:rgba(255,253,248,.94);color:#2b2118}
+.legend i{display:inline-block;width:12px;height:12px;border:3px solid;border-radius:2px;margin-right:6px;vertical-align:-2px}
+.legend i.swatch-must{border-color:var(--must-border);background:var(--must-bg)}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding-top:14px;border-top:1px solid rgba(255,255,255,.16)}
+.filters label,.chip{
+  display:inline-flex;align-items:center;gap:6px;margin:0;padding:6px 12px;
+  background:rgba(255,255,255,.94);border:1px solid transparent;border-radius:999px;
+  font-size:.88rem;font-weight:500;color:#14212b;cursor:pointer;transition:background .15s,transform .1s;
+}
+@media(prefers-color-scheme:dark){.filters label,.chip{background:rgba(20,33,43,.9);color:#edf3f6;border-color:rgba(255,255,255,.14)}}
+body[data-theme="lights"] .filters label,body[data-theme="lights"] .chip{background:rgba(17,25,39,.92);color:#eaf4ff;border-color:rgba(0,229,255,.25)}
+body[data-theme="gold"] .filters label,body[data-theme="gold"] .chip{background:rgba(255,253,248,.94);color:#2b2118}
+.filters label:hover,.chip:hover{transform:translateY(-1px)}
+.filters input[type=checkbox]{margin:0;cursor:pointer}
+.chip{border:1px solid var(--line);border-radius:9px;padding:7px 11px}
+.chip input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:var(--good);cursor:pointer}
+.chip.active{background:var(--tint);color:var(--ink);border-color:var(--good)}
+.pill-count{color:var(--mute);font-size:.8rem}
+.quick-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+
+/* Sticky jump bar */
+.sticky-nav{
+  position:sticky;top:8px;z-index:10;
+  display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;margin-bottom:20px;
+  background:var(--sticky-bg);backdrop-filter:blur(8px);
+  border:1px solid var(--line);border-radius:999px;
+  box-shadow:0 4px 12px rgba(0,0,0,.08);
+  width:fit-content;max-width:100%;
+}
+.sticky-nav a{color:var(--ink);text-decoration:none;font-size:.86rem;font-weight:600;padding:4px 12px;border-radius:999px;transition:background .15s}
+.sticky-nav a:hover{background:var(--card)}
+
+/* Highlighted "On today" panel */
+#sec-today{
+  background:var(--today-bg);border:1px solid var(--line);border-radius:14px;
+  padding:16px 18px 20px;scroll-margin-top:64px;
+}
+#sec-today h2{margin:0 0 14px;padding:0 0 0 12px;border-bottom:none;border-left:5px solid var(--live)}
+
+/* Cards & grids */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;align-items:start}
+.game{
+  position:relative;background:var(--card);border:2px solid var(--line);border-radius:10px;
+  padding:10px 14px;box-shadow:0 2px 6px rgba(0,0,0,.04);transition:transform .12s,box-shadow .12s;
+}
+.game:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+/* Completed games stay visible but are visually de-emphasized. */
+.game.post{
+  filter:grayscale(1);
+  opacity:.58;
+  background:var(--card);
+  border-color:var(--line);
+  box-shadow:none;
+}
+.game.post:hover{transform:none;box-shadow:none}
+.game.in{border-color:var(--live);box-shadow:0 0 0 1px var(--live),0 6px 18px var(--live-glow)}
+.game.ppv{border-color:var(--gold);background:linear-gradient(135deg,var(--card) 65%,var(--gold-tint))}
+
+/* Must-win striped highlight */
+.game.must-win{
+  background:var(--must-bg);
+  border-color:var(--must-border);
+  box-shadow:0 0 0 1px var(--must-border),0 6px 16px rgba(198,40,40,.2);
+}
+.must-badge{
+  display:inline-block;padding:1px 7px;border-radius:4px;
+  font-size:.68rem;font-weight:800;letter-spacing:.04em;
+  background:#c62828;color:#fff;text-transform:uppercase;
+}
+.stakes-badge{
+  display:inline-block;padding:1px 7px;border-radius:4px;
+  font-size:.68rem;font-weight:800;letter-spacing:.04em;
+  background:#245b91;color:#fff;text-transform:uppercase;
+}
+.stakes-reason{
+  margin:0 0 10px;padding:9px 11px;border-left:3px solid #245b91;
+  border-radius:4px;background:var(--must-bg);font-size:.9rem;line-height:1.45;white-space:pre-line;
+}
+.stakes-reason strong{display:block;margin-bottom:3px}
+
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.84rem;color:var(--mute);margin-bottom:8px;padding-right:24px}
+.in .status{color:var(--live);font-weight:700}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--live);flex:0 0 auto;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+
+/* Pin / Watchlist star */
+.pin-btn{
+  position:absolute;top:8px;right:8px;padding:2px 5px;
+  background:transparent;border:none;font-size:1.05rem;line-height:1;
+  color:var(--mute);cursor:pointer;border-radius:6px;z-index:2;
+}
+.pin-btn:hover{background:var(--btn-hover);color:var(--gold)}
+.pin-btn.pinned{color:var(--gold)}
+
+/* League pill badges */
+.league-tag{display:inline-block;padding:1px 7px;border-radius:999px;font-size:.68rem;font-weight:700;letter-spacing:.03em;color:#fff;text-transform:uppercase}
+.league-nfl{background:#013369}
+.league-nba{background:#c9082a}
+.league-ncaaf{background:#5e35b1}
+.league-ufc{background:#d20a0a}
+.league-ufc-ppv{background:linear-gradient(90deg,#9a031e,#b8860b)}
+.league-tennis{background:transparent;padding:0;font-size:1rem;line-height:1}
+
+.team{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:3px 0;padding-left:8px;border-left:4px solid transparent}
+.team img{vertical-align:middle;margin-right:8px;object-fit:contain}
+.team small{color:var(--mute);margin-left:6px}
+.team.winner .team-name{font-weight:700}
+.team.loser{opacity:.56}
+
+/* Compact density mode */
+body.compact .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+body.compact .game{padding:7px 10px}
+body.compact .team img{display:none}
+body.compact .score{font-size:1.25rem}
+body.compact .status{font-size:.76rem;margin-bottom:4px}
+
+summary{cursor:pointer;list-style-position:inside}
+.more{font-size:.85rem;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.meta-line{font-size:.8rem;color:var(--mute);margin-bottom:8px}
+.more h4{margin:10px 0 4px;font-size:.95rem}.more ul{margin:4px 0;padding-left:18px}
+.score{display:inline-flex;align-items:baseline;justify-content:flex-end;gap:4px;font-size:1.55rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.set-scores{display:inline-flex;gap:6px}
+.set-scores span{display:inline-block;min-width:1.1ch;text-align:center;font-size:1.35rem}
+.rank-badge{display:inline-block;min-width:28px;text-align:right;font-size:.82rem;font-weight:600;color:var(--mute)}
+.rank-badge.top,.team small.top{color:var(--orange);font-weight:700;text-shadow:0 0 8px var(--oglow)}
+.game.elite{border-color:var(--orange);background:var(--otint)}
+.game.elite .status{color:var(--orange)}
+.game.in .rank-badge.top,.game.in .team small.top{color:var(--good);text-shadow:0 0 8px var(--glow)}
+.game.elite.in{border-color:var(--good);background:var(--tint)}
+.game.elite.in .status{color:var(--good)}
+.game.close{outline:4px solid #e6b800;outline-offset:1px}
+mark{background:#ffd633;color:#14212b;padding:0 6px;border-radius:4px;font-weight:700}
+
+.empty-state{
+  grid-column:1 / -1;text-align:center;padding:20px 16px;
+  border:2px dashed var(--line);border-radius:10px;color:var(--mute);background:var(--card);
+}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<div class="hero-head">
+<h1>Sports Schedule - next 7 days</h1>
+<div class="mode-controls">
+<button class="mode-btn active" data-theme-set="slate">Slate</button>
+<button class="mode-btn" data-theme-set="lights">Lights</button>
+<button class="mode-btn" data-theme-set="gold">Gold</button>
+<button class="mode-btn" id="density-btn" title="Toggle compact layout">Compact</button>
+</div>
+</div>
+<p id="updated" aria-live="polite">Loading… (press R to refresh)</p>
+<div class="bar">
+<div class="btn-stack">
+<button id="refresh">Refresh now</button>
+<button id="all">Unselect all sports</button>
+</div>
+<div class="legend">
+<span><i style="border-color:var(--live)"></i>Live game</span>
+<span><i style="border-color:var(--good);background:var(--tint)"></i>Live, both sides top ranked</span>
+<span><i style="border-color:var(--orange);background:var(--otint)"></i>Not live, both sides top ranked</span>
+<span><i style="border-color:#e6b800"></i>Close game, second half</span>
+<span><i class="swatch-must"></i>Must-win (loss eliminates)</span>
+<span>Top ranked: NFL top 7 seed, NBA top 8 seed, NCAA CFP Top 25, Tennis top 25.</span>
+</div>
+</div>
+<div class="filters">
+<label><input type="checkbox" value="nfl" checked> 🏈 NFL <span class="pill-count" data-count="nfl"></span></label>
+<label><input type="checkbox" value="nba" checked> 🏀 NBA <span class="pill-count" data-count="nba"></span></label>
+<label><input type="checkbox" value="ncaaf" checked> 🏈 NCAA football <span class="pill-count" data-count="ncaaf"></span></label>
+<label><input type="checkbox" value="ufc" checked> 🥊 UFC <span class="pill-count" data-count="ufc"></span></label>
+<label><input type="checkbox" value="tennis" checked> 🎾 TENNIS <span class="pill-count" data-count="tennis"></span></label>
+</div>
+<div class="quick-chips">
+<label class="chip"><input type="checkbox" id="chip-live"> Live only</label>
+<label class="chip"><input type="checkbox" id="chip-close"> Close games</label>
+<label class="chip"><input type="checkbox" id="chip-ranked"> Ranked matchups</label>
+<label class="chip"><input type="checkbox" id="chip-must-win"> Must Win</label>
+<label class="chip"><input type="checkbox" id="chip-playoff-stakes"> Playoff Stakes</label>
+</div>
+</header>
+
+<nav class="sticky-nav" aria-label="Jump to section">
+<a href="#sec-today">Today</a>
+<a href="#sec-nfl">🏈 NFL</a>
+<a href="#sec-nba">🏀 NBA</a>
+<a href="#sec-ncaaf">🏈 NCAA</a>
+<a href="#sec-ufc">🥊 UFC</a>
+<a href="#sec-tennis">🎾 TENNIS</a>
+</nav>
+
+<section id="sec-today"><h2>On today</h2><div id="live" class="grid"></div></section>
+<section id="sec-nfl"><h2>🏈 NFL</h2><div id="nfl"></div></section>
+<section id="sec-nba"><h2>🏀 NBA</h2><div id="nba"></div></section>
+<section id="sec-ncaaf"><h2>🏈 NCAA football</h2><div id="ncaaf"></div></section>
+<section id="sec-ufc"><h2>🥊 UFC</h2><div id="ufc"></div></section>
+<section id="sec-tennis"><h2>🎾 TENNIS</h2><div id="tennis"></div></section>
+</main>
+<script>
+window.onerror = message => document.getElementById("updated").textContent = "Page error: " + message;
+const API = "/apis/site/v2/sports/";
+const PREF_KEY = "sports_tracker_selected_v1";
+const THEME_KEY = "sports_tracker_theme_v1";
+const DENSITY_KEY = "sports_tracker_density_v1";
+const PIN_KEY = "sports_tracker_pins_v1";
+const META_TTL_MS = 15 * 60 * 1000;
+
+// Season length for must-win elimination calculations
+const SEASON_GAMES = {
+  "football/nfl": 17,
+  "basketball/nba": 82
+};
+const PLAYOFF_CUTOFF = {
+  "football/nfl": 7,
+  "basketball/nba": 10
+};
+
+// College Football Playoff Selection Committee Top 25 (2026)
+const CFP_TOP_25 = {
+  "georgia": 1,
+  "utah": 2,
+  "notre dame": 3,
+  "wake forest": 4,
+  "texas": 5,
+  "tennessee": 6,
+  "miami": 7,
+  "miami fl": 7,
+  "byu": 8,
+  "indiana": 9,
+  "texas tech": 10,
+  "iowa": 11,
+  "southern california": 12,
+  "usc": 12,
+  "alabama": 13,
+  "oklahoma": 14,
+  "ucla": 15,
+  "arizona": 16,
+  "oregon": 17,
+  "houston": 18,
+  "florida": 19,
+  "ohio state": 20,
+  "ole miss": 21,
+  "mississippi": 21,
+  "washington": 22,
+  "auburn": 23,
+  "kentucky": 24,
+  "wisconsin": 25
+};
+
+const normTeam = s => String(s ?? "")
+  .toLowerCase()
+  .replace(/\([^)]*\)/g, " ")
+  .replace(/[^a-z0-9\s]/g, " ")
+  .replace(/\s+/g, " ")
+  .trim();
+
+let cfpRanks = new Map(), cfpRanksFetchedAt = 0;
+async function getCollegeFootballRankings(force = false) {
+  if (!force && cfpRanks.size && Date.now() - cfpRanksFetchedAt < META_TTL_MS) return;
+  try {
+    const data = await espn(API + "football/college-football/rankings");
+    const ranking = (data.rankings || []).find(r => /playoff|committee|cfp/i.test(r.name || r.shortName || "")) || data.rankings?.[0];
+    const next = new Map();
+    for (const item of ranking?.ranks || []) {
+      const team = item.team || item;
+      const id = team.id ?? item.teamId;
+      const rank = Number(item.current ?? item.rank ?? item.ranking);
+      if (id != null && Number.isFinite(rank)) next.set(String(id), rank);
+    }
+    if (next.size) { cfpRanks = next; cfpRanksFetchedAt = Date.now(); }
+  } catch {
+    // Retain the last successful live CFP ranking snapshot.
+  }
+}
+
+function getCfpRank(team) {
+  const id = team?.id;
+  if (id != null && cfpRanks.has(String(id))) return cfpRanks.get(String(id));
+  // ESPN's live ranking feed may not be available in every region/API response.
+  // Avoid substituting a season-specific hand-maintained ranking list.
+  return null;
+}
+
+async function espn(path) {
+  let problem;
+  for (const host of ["https://site.web.api.espn.com", "https://site.api.espn.com"]) {
+    try {
+      const r = await fetch(host + path, {signal: AbortSignal.timeout(15000)});
+      if (!r.ok) throw new Error("ESPN returned " + r.status);
+      return await r.json();
+    } catch (err) { problem = err; }
+  }
+  throw problem;
+}
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const get = async path => (await espn(API + path)).events || [];
+
+function relTime(dateStr) {
+  const diff = new Date(dateStr) - Date.now();
+  if (diff <= 0) return "";
+  const mins = Math.round(diff / 60000);
+  if (mins < 60) return ` (in ${mins}m)`;
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return ` (in ${hrs}h ${mins % 60}m)`;
+  const days = Math.floor(hrs / 24);
+  return ` (in ${days}d ${hrs % 24}h)`;
+}
+
+function startLabel(dateStr) {
+  return "Starts " + new Date(dateStr).toLocaleTimeString(undefined, {hour: "numeric", minute: "2-digit"}) + relTime(dateStr);
+}
+
+async function getGames(path) {
+  const days = [...Array(8)].map(async (_, i) => {
+    const d = new Date();
+    d.setDate(d.getDate() + i - 1);
+    const ymd = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+    const events = await get(path + "/scoreboard?dates=" + ymd + (path.includes("college") ? "&groups=80&limit=400" : ""));
+    return i === 0 ? events.filter(e => e.status.type.state === "in") : events;
+  });
+  return (await Promise.all(days)).flat();
+}
+
+const dayName = d => new Date(d).toLocaleDateString(undefined, {weekday: "long", month: "short", day: "numeric"});
+
+function periodText(s) {
+  const {state, detail, shortDetail} = s.type;
+  if (state === "pre") return startLabel(s.date);
+  if (state === "post") return shortDetail;
+  if (/half|end|delay/i.test(detail)) return "Live: " + shortDetail;
+  const p = s.period > 4 ? "Overtime" + (s.period > 5 ? " " + (s.period - 4) : "") : "Quarter " + s.period;
+  return "Live: " + p + ", " + s.displayClock + " left";
+}
+
+// Standings and playoff context. All labels are derived from the current ESPN
+// standings feed; there are no season-, date-, or matchup-specific overrides.
+const seeds = {}, standingsMeta = {}, cutoffWins = {}, seedsFetchedAt = {};
+async function getTop8(path, force = false) {
+  if (path === "football/college-football") return;
+  if (!force && seeds[path] && Date.now() - (seedsFetchedAt[path] || 0) < META_TTL_MS) return;
+  try {
+    const data = await espn("/apis/v2/sports/" + path + "/standings");
+    const cutoff = PLAYOFF_CUTOFF[path] || 8;
+    const seedMap = new Map();
+    const metaMap = new Map();
+    const confCutoffs = {};
+
+    const walkConf = (node, inheritedConf = "ALL") => {
+      const nodeName = String(node.abbreviation || node.name || "");
+      const currentConf = /conference|\bafc\b|\bnfc\b|eastern|western/i.test(nodeName)
+        ? nodeName : inheritedConf;
+      for (const x of node.standings?.entries || []) {
+        const id = String(x.team.id);
+        const stat = name => x.stats?.find(v => v.name === name)?.value;
+        const seed = Number(stat("playoffSeed"));
+        const wins = Number(stat("wins") ?? 0);
+        const losses = Number(stat("losses") ?? 0);
+        const ties = Number(stat("ties") ?? 0);
+        const played = wins + losses + ties;
+
+        // ESPN standings can expose elimination/clinching state separately from
+        // the numeric seed. Preserve it: a team can be eliminated on tiebreakers
+        // even when a simple maximum-wins comparison looks borderline.
+        const playoffStatus = [
+          x.note, x.status?.name, x.status?.description, x.team?.record?.summary,
+          ...((x.stats || []).filter(v => /playoff|clin|eliminat/i.test(v.name || v.abbreviation || ""))
+            .flatMap(v => [v.displayValue, v.description, v.value]))
+        ].filter(v => v != null).join(" ");
+        const explicitlyEliminated = /eliminat|out of (the )?playoffs|not in playoff contention/i.test(playoffStatus);
+        const explicitlyClinched = /clinched|in playoffs|playoff berth/i.test(playoffStatus);
+
+        if (Number.isFinite(seed) && seed >= 1) seedMap.set(id, seed);
+        metaMap.set(id, {seed, wins, losses, ties, played, conf: currentConf,
+          explicitlyEliminated, explicitlyClinched});
+        if (seed === cutoff) confCutoffs[currentConf] = wins;
+      }
+      for (const child of node.children || []) walkConf(child, currentConf);
+    };
+    walkConf(data);
+
+    if (seedMap.size || metaMap.size) {
+      seeds[path] = seedMap;
+      standingsMeta[path] = metaMap;
+      cutoffWins[path] = confCutoffs;
+      seedsFetchedAt[path] = Date.now();
+    }
+  } catch (err) {
+    // Keep the last successful standings snapshot if ESPN is temporarily unavailable.
+  }
+}
+
+function playoffTeamStatus(path, competitor) {
+  const totalGames = SEASON_GAMES[path];
+  const meta = standingsMeta[path]?.get(String(competitor.team?.id));
+  if (!totalGames || !meta) return null;
+  const cutoff = cutoffWins[path]?.[meta.conf];
+  if (typeof cutoff !== "number") return null;
+  const remaining = Math.max(0, totalGames - meta.played);
+  const maxWins = meta.wins + remaining;
+  const maxWinsAfterLoss = meta.wins + Math.max(0, remaining - 1);
+  const mathematicallyEliminated = maxWins < cutoff;
+  const eliminated = Boolean(meta.explicitlyEliminated || mathematicallyEliminated);
+  return {
+    meta, cutoff, remaining, maxWins,
+    eliminated,
+    // Never label a team Must-Win once ESPN marks it eliminated. Also require
+    // a remaining game and a genuine one-loss elimination scenario.
+    mustWin: remaining > 0 && !eliminated &&
+      maxWins >= cutoff && maxWinsAfterLoss < cutoff,
+    inRace: !eliminated && (meta.seed > 0 || maxWins >= cutoff)
+  };
+}
+
+function getMustWinTeams(e) {
+  if (!SEASON_GAMES[e.path] || e.status.type.state === "post") return [];
+  return (e.competitions?.[0]?.competitors || []).filter(c =>
+    playoffTeamStatus(e.path, c)?.mustWin
+  ).map(c => c.team?.displayName || c.team?.name || "Unknown team");
+}
+function isMustWin(e) { return getMustWinTeams(e).length > 0; }
+
+function collegeConference(competitor) {
+  const team = competitor?.team || {};
+  const candidates = [
+    team.conference?.name, team.conference?.abbreviation,
+    team.groups?.name, team.groups?.abbreviation,
+    ...(Array.isArray(team.groups) ? team.groups.flatMap(g => [g?.name, g?.abbreviation]) : []),
+    competitor?.conference?.name, competitor?.conference?.abbreviation,
+    competitor?.groups?.name, competitor?.groups?.abbreviation
+  ].filter(Boolean).map(normTeam);
+  const text = candidates.join(" | ");
+  if (/\b(sec|southeastern)\b/.test(text)) return "SEC";
+  if (/\b(big ten|big 10)\b/.test(text)) return "Big Ten";
+  if (/\b(big 12|big twelve)\b/.test(text)) return "Big 12";
+  if (/\b(acc|atlantic coast)\b/.test(text)) return "ACC";
+  if (/\b(american athletic|american conference|aac)\b/.test(text)) return "American";
+  if (/\b(mountain west|mw)\b/.test(text)) return "Mountain West";
+  if (/\b(sun belt)\b/.test(text)) return "Sun Belt";
+  if (/\b(mid american|mac)\b/.test(text)) return "MAC";
+  if (/\b(conference usa|c usa|c-usa)\b/.test(text)) return "Conference USA";
+  if (/\b( big sky|missouri valley|ivy league|swac|meac|southland|wac|patriot league|pioneer league)\b/.test(" " + text)) return "Other conference";
+  return null;
+}
+
+function getCollegeFootballStakeInfo(e, competitors) {
+  if (competitors.length !== 2) return null;
+
+  // NCAA games receive Playoff Stakes only when the game can affect CFP
+  // qualification. Ordinary bowls (including ranked-vs-ranked bowls) are
+  // excluded; CFP playoff games themselves remain eligible.
+  const eventText = [
+    e.name, e.shortName, e.competitions?.[0]?.notes?.map(n => n.headline).join(" "),
+    e.competitions?.[0]?.type?.text, e.season?.type?.name
+  ].filter(Boolean).join(" ");
+  const isBowl = /\bbowl\b/i.test(eventText);
+  const isCfpPlayoff = /college football playoff|\bcfp\b.*\b(playoff|quarterfinal|semifinal|championship)\b|\b(playoff|quarterfinal|semifinal|championship)\b.*\bcfp\b/i.test(eventText);
+  if (isBowl && !isCfpPlayoff) return null;
+
+  const [a, b] = competitors;
+  const rankA = getCfpRank(a.team), rankB = getCfpRank(b.team);
+  const confA = collegeConference(a), confB = collegeConference(b);
+  const reasons = [];
+
+  // Conference-title automatic bids are only named when the matchup is
+  // confirmed to be between members of the same conference.
+  if (confA && confA === confB && ["SEC", "Big Ten", "Big 12", "ACC"].includes(confA)) {
+    reasons.push(`The ${confA} champion automatically qualifies. This matchup is between two ${confA} teams and can affect the conference-title race.`);
+  } else if (confA && confA === confB && confA !== "Other conference") {
+    reasons.push("The highest-ranked champion from the other six conferences earns an automatic bid. This matchup can affect that conference's champion and its ranking among those champions.");
+  }
+
+  // A ranked matchup alone is not enough to earn a Playoff Stakes tag.
+  // At-large implications are considered only when both teams are ranked
+  // close to the current CFP selection line, rather than anywhere in the Top 25.
+  if (rankA != null && rankB != null && rankA <= 16 && rankB <= 16) {
+    reasons.push("Both teams are ranked near the CFP selection range, so this result can affect the at-large ranking order and CFP qualification.");
+  }
+
+  const notreDame = competitors.find(c => /notre dame/i.test(c.team?.displayName || c.team?.name || ""));
+  if (notreDame) {
+    const ndRank = getCfpRank(notreDame.team);
+    if (ndRank != null && ndRank <= 25) {
+      reasons.push(ndRank <= 12
+        ? "Notre Dame is currently ranked in the top 12 and can earn an automatic bid, reducing the at-large places from seven to six."
+        : "Notre Dame is ranked outside the top 12 but within the CFP Top 25; this result could affect its chance to move into the top 12 and earn an automatic bid, reducing the at-large places from seven to six.");
+    }
+  }
+
+  if (!reasons.length) return null;
+  return {
+    label: "PLAYOFF STAKES",
+    teams: competitors.map(c => c.team?.displayName || c.team?.name || "A playoff contender"),
+    reason: reasons.map(reason => "• " + reason).join("\n") +
+      "\n\nConference membership is identified from ESPN team metadata when available. Conference-title tiebreakers and all selection-committee judgments are not fully simulated."
+  };
+}
+
+function getStakeInfo(e) {
+  if (e.status.type.state === "post") return null;
+  const competitors = e.competitions?.[0]?.competitors || [];
+  if (e.path === "football/college-football") return getCollegeFootballStakeInfo(e, competitors);
+  if (!SEASON_GAMES[e.path]) return null;
+  const statuses = competitors.map(c => playoffTeamStatus(e.path, c));
+  const mustWinTeams = competitors.filter((c, i) => statuses[i]?.mustWin)
+    .map(c => c.team?.displayName || c.team?.name || "Unknown team");
+  if (mustWinTeams.length) {
+    return {
+      label: "MUST-WIN",
+      teams: mustWinTeams,
+      reason: "A loss by " + mustWinTeams.join(" or ") +
+        " would put that team below the current playoff cutoff on maximum possible wins, based on current standings. Tiebreakers are not fully simulated."
+    };
+  }
+
+  // At least one team must be genuinely near the playoff boundary.
+  // For the NBA, the relevant boundary is the 10th seed: the final play-in
+  // position. This limits Playoff Stakes to games involving a team around
+  // seeds 9-11; the opponent may be higher in the standings.
+  const cutoff = PLAYOFF_CUTOFF[e.path] || 8;
+  const onBubble = statuses.map(status => {
+    if (!status?.inRace) return false;
+    const {meta, maxWins, cutoff: confCutoff} = status;
+
+    // NBA Play-In stakes are deliberately strict: only teams currently
+    // occupying seeds 9, 10, or 11 are considered on the bubble. Do not use
+    // maximum possible wins as a proxy for being close; early-season teams
+    // with many games remaining (like a 5-25 team) can otherwise be wrongly
+    // treated as contenders despite being several games out.
+    if (e.path === "basketball/nba") {
+      return Number.isFinite(meta.seed) && meta.seed >= 9 && meta.seed <= 11;
+    }
+
+    if (meta.seed > 0 && meta.seed < cutoff - 1) return false;
+    if (!(meta.seed > 0) && maxWins > confCutoff + 2) return false;
+    return true;
+  });
+  const bubbleIndexes = onBubble
+    .map((isOnBubble, index) => isOnBubble ? index : -1)
+    .filter(index => index >= 0);
+  if (competitors.length === 2 && bubbleIndexes.length >= 1) {
+    const names = bubbleIndexes.map(i =>
+      competitors[i].team?.displayName || competitors[i].team?.name || "A playoff contender"
+    );
+    return {
+      label: "PLAYOFF STAKES",
+      teams: names,
+      reason: e.path === "basketball/nba"
+        ? names.join(" and ") + (names.length === 1 ? " is" : " are") +
+          " near the 10th seed, the final play-in position in the conference. This game can affect that team's ability to enter or hold a play-in spot, even when the opponent is higher in the standings. Teams comfortably outside the 9th-11th range are not treated as contenders. Exact tiebreaker scenarios are not fully simulated."
+        : names.join(" and ") + (names.length === 1 ? " is" : " are") +
+          " near the current playoff cutoff, so this result can materially affect their playoff position. The opponent does not also need to be near the cutoff. Exact tiebreaker scenarios are not fully simulated."
+    };
+  }
+  return null;
+}
+
+const SPORTS = {
+  nfl: {name: "NFL", short: "NFL", path: "football/nfl"},
+  nba: {name: "NBA", short: "NBA", path: "basketball/nba"},
+  ncaaf: {name: "NCAA football", short: "NCAA", path: "football/college-football"},
+  ufc: {name: "UFC", short: "UFC", path: "mma/ufc"},
+  tennis: {name: "Tennis", short: "TENNIS", path: "tennis/atp"}
+};
+
+async function getUFC() {
+  const start = new Date(); start.setHours(0, 0, 0, 0);
+  const end = new Date(start); end.setDate(end.getDate() + 7);
+  const days = [...Array(8)].map((_, i) => {
+    const d = new Date(start); d.setDate(d.getDate() + i - 1);
+    return get("mma/ufc/scoreboard?dates=" + d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0"));
+  });
+  const bouts = new Map();
+  for (const ev of (await Promise.all(days)).flat()) {
+    for (const c of ev.competitions || []) {
+      const date = new Date(c.date || ev.date);
+      const status = c.status || ev.status;
+      if (status.type.state === "in" || (date >= start && date < end)) {
+        bouts.set(c.id, {id: c.id, date: c.date || ev.date, status, competitions: [c], cardName: ev.name});
+      }
+    }
+  }
+  return [...bouts.values()];
+}
+
+async function getTennis() {
+  const start = new Date(); start.setHours(0, 0, 0, 0);
+  const end = new Date(start); end.setDate(end.getDate() + 7);
+  const days = [...Array(8)].map((_, i) => {
+    const d = new Date(start); d.setDate(d.getDate() + i - 1);
+    return get("tennis/atp/scoreboard?dates=" + d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0"));
+  });
+  const matches = new Map();
+  for (const t of (await Promise.all(days)).flat())
+    for (const g of t.groupings || []) {
+      if (g.grouping?.slug !== "mens-singles") continue;
+      for (const c of g.competitions) {
+        const date = new Date(c.date);
+        if (c.status.type.state === "in" || (date >= start && date < end))
+          matches.set(c.id, {id: c.id, date: c.date, status: c.status, competitions: [c], tourney: t.name});
+      }
+    }
+  return [...matches.values()];
+}
+
+let ranks = new Map(), ranksFetchedAt = 0;
+async function getRankings(force = false) {
+  if (!force && ranks.size && Date.now() - ranksFetchedAt < META_TTL_MS) return;
+  try {
+    const data = await espn(API + "tennis/atp/rankings");
+    ranks = new Map(data.rankings[0].ranks.map(x => [String(x.athlete.id), x.current]));
+    ranksFetchedAt = Date.now();
+  } catch {}
+}
+
+// Theme & density state
+function applyTheme(t) {
+  if (t === "slate") delete document.body.dataset.theme;
+  else document.body.dataset.theme = t;
+  document.querySelectorAll("[data-theme-set]").forEach(b => b.classList.toggle("active", b.dataset.themeSet === t));
+  try { localStorage.setItem(THEME_KEY, t); } catch {}
+}
+document.querySelectorAll("[data-theme-set]").forEach(b => b.onclick = () => applyTheme(b.dataset.themeSet));
+try { applyTheme(localStorage.getItem(THEME_KEY) || "slate"); } catch {}
+
+const densityBtn = $("density-btn");
+function applyDensity(compact) {
+  document.body.classList.toggle("compact", compact);
+  densityBtn.classList.toggle("active", compact);
+  densityBtn.textContent = compact ? "Cozy" : "Compact";
+  try { localStorage.setItem(DENSITY_KEY, compact ? "1" : "0"); } catch {}
+}
+densityBtn.onclick = () => applyDensity(!document.body.classList.contains("compact"));
+try { applyDensity(localStorage.getItem(DENSITY_KEY) === "1"); } catch {}
+
+let pins = new Set();
+try { pins = new Set(JSON.parse(localStorage.getItem(PIN_KEY) || "[]")); } catch {}
+function savePins() { try { localStorage.setItem(PIN_KEY, JSON.stringify([...pins])); } catch {} }
+
+let quickLive = false, quickClose = false, quickRanked = false, quickMustWin = false, quickPlayoffStakes = false;
+function bindQuickFilter(id, setter) {
+  const input = $(id);
+  input.onchange = () => {
+    setter(input.checked);
+    input.closest(".chip").classList.toggle("active", input.checked);
+    renderFromCache();
+  };
+}
+bindQuickFilter("chip-live", v => quickLive = v);
+bindQuickFilter("chip-close", v => quickClose = v);
+bindQuickFilter("chip-ranked", v => quickRanked = v);
+bindQuickFilter("chip-must-win", v => quickMustWin = v);
+bindQuickFilter("chip-playoff-stakes", v => quickPlayoffStakes = v);
+
+function statusPrefix(state) {
+  return state === "in" ? '<span class="live-dot" aria-hidden="true"></span>' : "";
+}
+function pinBtn(id) {
+  const on = pins.has(String(id));
+  return `<button type="button" class="pin-btn${on ? " pinned" : ""}" data-pin="${esc(id)}" title="${on ? "Unpin" : "Pin to top of Today"}" aria-label="${on ? "Unpin" : "Pin"}">${on ? "★" : "☆"}</button>`;
+}
+function leagueBadge(sportId, isPPV = false) {
+  if (!sportId || !SPORTS[sportId]) return "";
+  const cls = isPPV ? "league-ufc-ppv" : `league-${sportId}`;
+  const label = isPPV ? "UFC PPV" : SPORTS[sportId].short;
+  return `<span class="league-tag ${cls}">${label}</span>`;
+}
+
+function teamRank(e, competitor) {
+  if (e.path === "football/college-football") return getCfpRank(competitor?.team);
+  return seeds[e.path]?.get(String(competitor?.team?.id)) ?? null;
+}
+
+function isTopRank(e, rank) {
+  if (!rank) return false;
+  if (e.path === "football/nfl") return rank >= 1 && rank <= 7;
+  if (e.path === "football/college-football") return rank >= 1 && rank <= 25;
+  return rank >= 1 && rank <= 8;
+}
+
+function isElite(e) {
+  if (e.path === "tennis/atp") {
+    return e.competitions[0].competitors.every(p => (ranks.get(String(p.athlete?.id || p.id)) || 999) <= 25);
+  }
+  if (e.path === "mma/ufc") return false;
+  return e.competitions[0].competitors.every(c => isTopRank(e, teamRank(e, c)));
+}
+
+function isClose(e) {
+  if (e.path === "tennis/atp" || e.path === "mma/ufc" || e.status.type.state !== "in" || e.status.period < 3) return false;
+  const [x, y] = e.competitions[0].competitors.map(c => Number(c.score));
+  return Math.abs(x - y) <= (e.path.includes("basketball") ? 10 : 8);
+}
+
+function passesQuickFilters(e) {
+  // Quick filters are additive: when multiple chips are selected, show the
+  // union of matching games (OR), not only games matching every chip (AND).
+  const active = quickLive || quickClose || quickRanked || quickMustWin || quickPlayoffStakes;
+  if (!active) return true;
+
+  const stakes = getStakeInfo(e);
+  return (
+    (quickLive && e.status.type.state === "in") ||
+    (quickClose && isClose(e)) ||
+    (quickRanked && isElite(e)) ||
+    (quickMustWin && stakes?.label === "MUST-WIN") ||
+    (quickPlayoffStakes && stakes?.label === "PLAYOFF STAKES")
+  );
+}
+
+function fight(e, sportId) {
+  const c = e.competitions[0], {state, shortDetail} = e.status.type;
+  const isPPV = /\bUFC\s+\d{3}\b/i.test(e.cardName || "");
+  const label = state === "pre" ? startLabel(e.date) : (state === "in" ? "Live: " : "") + (shortDetail || e.status.type.detail || "");
+  const fighters = (c.competitors || []).map(p => {
+    const outcome = state === "post" ? (p.winner ? " winner" : " loser") : "";
+    const rec = p.records?.[0]?.summary || "";
+    const name = p.athlete?.displayName || p.athlete?.shortName || "TBA";
+    return `<div class="team${outcome}"><span class="team-name">${esc(name)}${rec ? `<small>${esc(rec)}</small>` : ""}${p.winner ? " ✓" : ""}</span></div>`;
+  }).join("");
+  return `<article class="game ${esc(state)}${isPPV ? " ppv" : ""}">${pinBtn(e.id)}<div class="status">${statusPrefix(state)}${leagueBadge(sportId, isPPV)}${esc(e.cardName || "UFC")}, ${esc(label)}</div>${fighters}</article>`;
+}
+
+function match(e, sportId) {
+  const c = e.competitions[0], {state, shortDetail} = e.status.type;
+  const rank = p => ranks.get(String(p.athlete?.id || p.id));
+  const elite = isElite(e);
+  const label = state === "pre" ? startLabel(e.date) : (state === "in" ? "Live: " : "") + shortDetail;
+  const players = c.competitors.map(p => {
+    const outcome = state === "post" ? (p.winner ? " winner" : " loser") : "";
+    const sets = (p.linescores || []).map(x => `<span>${esc(x.value)}</span>`).join("");
+    return `<div class="team${outcome}"><span class="team-name">${esc(p.athlete?.displayName || "To be decided")}${rank(p) ? `<small${rank(p) <= 25 ? ' class="top"' : ""}>(${rank(p)})</small>` : ""}${p.winner ? " ✓" : ""}</span>
+    <span class="score set-scores">${sets}</span></div>`;
+  }).join("");
+  return `<article class="game ${state}${elite ? " elite" : ""}">${pinBtn(e.id)}<div class="status">${statusPrefix(state)}${leagueBadge(sportId)}${esc(e.tourney)}, ${esc(label)}</div>${players}</article>`;
+}
+
+function card(e, sportId) {
+  if (e.path === "tennis/atp") return match(e, sportId);
+  if (e.path === "mma/ufc") return fight(e, sportId);
+  const comp = e.competitions[0];
+  const status = {...e.status, date: e.date};
+  const state = status.type.state;
+  const elite = isElite(e);
+  const stakeInfo = getStakeInfo(e);
+  const mustWin = stakeInfo?.label === "MUST-WIN";
+  const sorted = [...comp.competitors].sort(a => a.homeAway === "away" ? -1 : 1);
+  const [s0, s1] = sorted.map(c => Number(c.score));
+  const teams = sorted.map((c, idx) => {
+    const rec = c.records?.find(r => r.type === "total") || c.records?.[0];
+    const rank = teamRank(e, c);
+    const isTop = isTopRank(e, rank);
+    const rankBadge = `<span class="rank-badge${isTop ? " top" : ""}">${rank ? `(${rank})` : ""}</span>`;
+    const color = c.team.color ? `#${c.team.color.replace("#", "")}` : "transparent";
+    let outcome = "";
+    if (state === "post" && !Number.isNaN(s0) && !Number.isNaN(s1) && s0 !== s1) {
+      const won = c.winner || (idx === 0 ? s0 > s1 : s1 > s0);
+      outcome = won ? " winner" : " loser";
+    }
+    return `<div class="team${outcome}" style="border-left-color:${esc(color)}"><span class="team-name">${c.team.logo ? `<img src="${esc(c.team.logo)}" alt="" width="30" height="30" onerror="this.style.display='none'">` : ""}${esc(c.team.displayName)}<small${isTop ? ' class="top"' : ""}>${esc(rec?.summary || "Record n/a")}</small></span>
+      <span class="score">${state === "pre" ? "–" : esc(c.score)}${rankBadge}</span></div>`;
+  }).join("");
+  const broadcast = comp.broadcasts?.[0]?.names?.join(", ") || "";
+  const venue = comp.venue?.fullName || "";
+  const metaLine = [broadcast && `📺 ${broadcast}`, venue && `📍 ${venue}`].filter(Boolean).join(" · ");
+  return `<details class="game ${esc(state)}${elite ? " elite" : ""}${mustWin ? " must-win" : ""}${isClose(e) ? " close" : ""}" data-id="${esc(e.id)}" data-path="${e.path}" data-meta="${esc(metaLine)}" data-stakes-reason="${esc(stakeInfo?.reason || "")}" data-stakes-label="${esc(stakeInfo?.label || "")}" data-stakes-teams="${esc((stakeInfo?.teams || []).join(", "))}">${pinBtn(e.id)}<summary><div class="status">${statusPrefix(state)}${leagueBadge(sportId)}${stakeInfo ? `<span class="${mustWin ? "must-badge" : "stakes-badge"}">${esc(stakeInfo.label)}</span>` : ""}${isClose(e) ? "<mark>CLOSE GAME</mark> " : ""}${esc(periodText(status))}</div>${teams}</summary><div class="more"></div></details>`;
+}
+
+function byDay(events) {
+  const filtered = events.filter(passesQuickFilters);
+  if (!filtered.length) return `<div class="empty-state">${events.length ? "No games match the active quick filters." : "No games listed in the next 7 days."}</div>`;
+  const groups = {};
+  [...filtered].sort((a, b) => new Date(a.date) - new Date(b.date))
+    .forEach(e => (groups[dayName(e.date)] ||= []).push(e));
+  return Object.entries(groups).map(([day, list]) =>
+    `<h3>${esc(day)}</h3><div class="grid">${list.map(e => card(e)).join("")}</div>`).join("");
+}
+
+// Only the sport-selection checkboxes belong in the loading/preferences list.
+// Quick filters have their own handlers and must never be treated as sport IDs.
+const boxes = [...document.querySelectorAll(".filters input[type=checkbox]")];
+try {
+  const saved = JSON.parse(localStorage.getItem(PREF_KEY) || "null");
+  if (Array.isArray(saved)) boxes.forEach(x => x.checked = saved.includes(x.value));
+} catch {}
+function savePrefs() {
+  try { localStorage.setItem(PREF_KEY, JSON.stringify(boxes.filter(x => x.checked).map(x => x.value))); } catch {}
+}
+
+let lastData = {}, lastFailed = false;
+function renderFromCache() {
+  const ids = boxes.filter(x => x.checked).map(x => x.value);
+  const live = [];
+  ids.forEach(id => {
+    const events = lastData[id];
+    const badge = document.querySelector(`[data-count="${id}"]`);
+    if (!events) return;
+    $(id).innerHTML = byDay(events);
+    const liveCount = events.filter(e => e.status.type.state === "in").length;
+    if (badge) badge.textContent = liveCount ? `(${liveCount} live / ${events.length})` : `(${events.length})`;
+    events.filter(e => (pins.has(String(e.id)) || e.status.type.state === "in" || new Date(e.date).toDateString() === new Date().toDateString()) && passesQuickFilters(e))
+      .forEach(e => live.push({e, html: card(e, id)}));
+  });
+  const rank = x => (pins.has(String(x.e.id)) ? -1 : ({in: 0, pre: 1, post: 2})[x.e.status.type.state]);
+  live.sort((a, b) => rank(a) - rank(b) || new Date(a.e.date) - new Date(b.e.date));
+  $("live").innerHTML = live.map(x => x.html).join("") || (!ids.length ? '<div class="empty-state">Tick a sport above to see games.</div>'
+    : lastFailed ? '<div class="empty-state">Today’s games may be missing because some data didn’t load.</div>'
+    : (quickLive || quickClose || quickRanked || quickMustWin || quickPlayoffStakes) ? '<div class="empty-state">No games match the active quick filters.</div>'
+    : '<div class="empty-state">No games today.</div>');
+  document.querySelectorAll("details.game").forEach(d => { if (opened.has(key(d))) d.open = true; });
+}
+
+let timer, busy = false, again = false;
+async function load(forceMeta = false, flash = false) {
+  if (busy) { again = true; return; }
+  busy = true;
+  clearTimeout(timer);
+  const ids = boxes.filter(x => x.checked).map(x => x.value);
+  Object.keys(SPORTS).forEach(id => {
+    $("sec-" + id).hidden = !ids.includes(id);
+    const badge = document.querySelector(`[data-count="${id}"]`);
+    if (badge && !ids.includes(id)) badge.textContent = "";
+  });
+
+  const [results] = await Promise.all([
+    Promise.allSettled(ids.map(id =>
+      id === "tennis" ? getTennis() :
+      id === "ufc" ? getUFC() :
+      getGames(SPORTS[id].path)
+    )),
+    Promise.all(ids.map(id =>
+      id === "tennis" ? getRankings(forceMeta) :
+      id === "ncaaf" ? getCollegeFootballRankings(forceMeta) :
+      id === "ufc" ? Promise.resolve() :
+      getTop8(SPORTS[id].path, forceMeta)
+    ))
+  ]);
+
+  lastFailed = false;
+  ids.forEach((id, i) => {
+    const r = results[i], {name, path} = SPORTS[id];
+    const badge = document.querySelector(`[data-count="${id}"]`);
+    if (r.status === "rejected") {
+      lastFailed = true;
+      delete lastData[id];
+      if (badge) badge.textContent = "(!)";
+      $(id).innerHTML = `<div class="empty-state">Couldn't load ${name} events (${esc(r.reason.message)}). Select Refresh now to try again.</div>`;
+    } else {
+      r.value.forEach(e => e.path = path);
+      lastData[id] = r.value;
+    }
+  });
+  renderFromCache();
+
+  const updated = $("updated");
+  updated.textContent = "Last checked " + new Date().toLocaleString() + ". Updates every 60s (press R to refresh).";
+  if (flash) {
+    updated.classList.add("flash");
+    setTimeout(() => updated.classList.remove("flash"), 1400);
+  }
+  busy = false;
+  if (again) { again = false; load(); }
+  else if (!document.hidden) timer = setTimeout(() => load(false), 60000);
+}
+
+const allLabel = () => $("all").textContent = boxes.every(x => x.checked) ? "Unselect all sports" : "Select all sports";
+boxes.forEach(x => x.onchange = () => { savePrefs(); allLabel(); load(false); });
+$("all").onclick = () => {
+  const on = !boxes.every(x => x.checked);
+  boxes.forEach(x => x.checked = on);
+  savePrefs(); allLabel(); load(false);
+};
+
+document.addEventListener("click", ev => {
+  const btn = ev.target.closest("[data-pin]");
+  if (!btn) return;
+  ev.preventDefault();
+  ev.stopPropagation();
+  const id = String(btn.dataset.pin);
+  if (pins.has(id)) pins.delete(id); else pins.add(id);
+  savePins();
+  renderFromCache();
+});
+
+document.addEventListener("keydown", ev => {
+  if (ev.key.toLowerCase() === "r" && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
+    load(true, true);
+  }
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) clearTimeout(timer);
+  else if (!busy) load(false);
+});
+
+const opened = new Set(), cache = {};
+const key = d => (d.closest("#live") ? "today:" : "week:") + d.dataset.id;
+
+function playerStats(data) {
+  const teams = data.boxscore?.players || [];
+  const html = teams.map(t => {
+    const groups = (t.statistics || []).filter(g => g.athletes?.length).map(g => {
+      const basketball = g.labels.includes("PTS") && g.labels.includes("MIN");
+      const rows = g.athletes.filter(a => a.stats?.length).map(a => {
+        const line = basketball
+          ? ["PTS", "REB", "AST"].map(l => a.stats[g.labels.indexOf(l)] + " " + l).join(", ")
+          : g.labels.map((l, i) => l + " " + a.stats[i]).join(", ");
+        return `<li><b>${esc(a.athlete.displayName)}</b>: ${esc(line)}</li>`;
+      }).join("");
+      return (basketball ? "" : `<p>${esc(g.text || g.name)}</p>`) + `<ul>${rows}</ul>`;
+    }).join("");
+    return groups && `<h4>${esc(t.team.displayName)}</h4>${groups}`;
+  }).join("");
+  return html || "<p>No player stats yet. They usually appear once the game starts.</p>";
+}
+
+async function showPlayers(d) {
+  const box = d.querySelector(".more"), id = d.dataset.id;
+  const metaHtml = d.dataset.meta ? `<div class="meta-line">${esc(d.dataset.meta)}</div>` : "";
+  const stakesHtml = d.dataset.stakesReason ? `<div class="stakes-reason"><strong>${esc(d.dataset.stakesLabel || "GAME STAKES")}</strong>${d.dataset.stakesTeams ? `<div><b>Must-win team${d.dataset.stakesTeams.includes(",") ? "s" : ""}: ${esc(d.dataset.stakesTeams)}</b></div>` : ""}${esc(d.dataset.stakesReason)}</div>` : "";
+  box.innerHTML = stakesHtml + metaHtml + (cache[id] || "<p>Loading players…</p>");
+  try {
+    const data = await espn(API + d.dataset.path + "/summary?event=" + id);
+    box.innerHTML = stakesHtml + metaHtml + (cache[id] = playerStats(data));
+  } catch {
+    if (!cache[id]) box.innerHTML = stakesHtml + metaHtml + "<p>Couldn't load players. Close and reopen the game to try again.</p>";
+  }
+}
+
+document.addEventListener("toggle", ev => {
+  const d = ev.target;
+  if (!d.matches("details.game") || !d.isConnected) return;
+  if (d.open) { opened.add(key(d)); showPlayers(d); } else opened.delete(key(d));
+}, true);
+
+$("refresh").onclick = () => load(true, true);
+allLabel();
+load(true);
+</script>
+</body>
+</html>
