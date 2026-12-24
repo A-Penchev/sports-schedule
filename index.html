@@ -137,6 +137,8 @@ body[data-theme="gold"] .filters label,body[data-theme="gold"] .chip{background:
 .chip.active{background:var(--tint);color:var(--ink);border-color:var(--good)}
 .pill-count{color:var(--mute);font-size:.8rem}
 .quick-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.day-filter{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px;color:var(--hero-ink);font-weight:600;font-size:.9rem}
+.day-filter select{font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 34px 8px 11px;min-width:210px;max-width:100%}
 
 /* Sticky jump bar */
 .sticky-nav{
@@ -298,6 +300,7 @@ mark{background:#ffd633;color:#14212b;padding:0 6px;border-radius:4px;font-weigh
 <label class="chip"><input type="checkbox" id="chip-must-win"> Must Win</label>
 <label class="chip"><input type="checkbox" id="chip-playoff-stakes"> Playoff Stakes</label>
 </div>
+<div class="day-filter"><label for="day-select">Show games for</label><select id="day-select" aria-label="Filter games by day"><option value="all">All next 7 days</option></select></div>
 </header>
 
 <nav class="sticky-nav" aria-label="Jump to section">
@@ -309,7 +312,7 @@ mark{background:#ffd633;color:#14212b;padding:0 6px;border-radius:4px;font-weigh
 <a href="#sec-tennis">🎾 TENNIS</a>
 </nav>
 
-<section id="sec-today"><h2>On today</h2><div id="live" class="grid"></div></section>
+<section id="sec-today"><h2 id="live-heading">On today</h2><div id="live" class="grid"></div></section>
 <section id="sec-nfl"><h2>🏈 NFL</h2><div id="nfl"></div></section>
 <section id="sec-nba"><h2>🏀 NBA</h2><div id="nba"></div></section>
 <section id="sec-ncaaf"><h2>🏈 NCAA football</h2><div id="ncaaf"></div></section>
@@ -886,8 +889,16 @@ function card(e, sportId) {
   return `<details class="game ${esc(state)}${elite ? " elite" : ""}${mustWin ? " must-win" : ""}${isClose(e) ? " close" : ""}" data-id="${esc(e.id)}" data-path="${e.path}" data-meta="${esc(metaLine)}" data-stakes-reason="${esc(stakeInfo?.reason || "")}" data-stakes-label="${esc(stakeInfo?.label || "")}" data-stakes-teams="${esc((stakeInfo?.teams || []).join(", "))}">${pinBtn(e.id)}<summary><div class="status">${statusPrefix(state)}${leagueBadge(sportId)}${stakeInfo ? `<span class="${mustWin ? "must-badge" : "stakes-badge"}">${esc(stakeInfo.label)}</span>` : ""}${isClose(e) ? "<mark>CLOSE GAME</mark> " : ""}${esc(periodText(status))}</div>${teams}</summary><div class="more"></div></details>`;
 }
 
+function localDateKey(value) {
+  const d = new Date(value);
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function selectedDayEvents(events) {
+  const selected = $("day-select").value;
+  return selected === "all" ? events : events.filter(e => localDateKey(e.date) === selected);
+}
 function byDay(events) {
-  const filtered = events.filter(passesQuickFilters);
+  const filtered = selectedDayEvents(events).filter(passesQuickFilters);
   if (!filtered.length) return `<div class="empty-state">${events.length ? "No games match the active quick filters." : "No games listed in the next 7 days."}</div>`;
   const groups = {};
   [...filtered].sort((a, b) => new Date(a.date) - new Date(b.date))
@@ -918,15 +929,18 @@ function renderFromCache() {
     $(id).innerHTML = byDay(events);
     const liveCount = events.filter(e => e.status.type.state === "in").length;
     if (badge) badge.textContent = liveCount ? `(${liveCount} live / ${events.length})` : `(${events.length})`;
-    events.filter(e => (pins.has(String(e.id)) || e.status.type.state === "in" || new Date(e.date).toDateString() === new Date().toDateString()) && passesQuickFilters(e))
+    selectedDayEvents(events).filter(e => passesQuickFilters(e))
       .forEach(e => live.push({e, html: card(e, id)}));
   });
   const rank = x => (pins.has(String(x.e.id)) ? -1 : ({in: 0, pre: 1, post: 2})[x.e.status.type.state]);
   live.sort((a, b) => rank(a) - rank(b) || new Date(a.e.date) - new Date(b.e.date));
+  const selected = $("day-select").value;
+  const heading = selected === "all" ? "All next 7 days" : new Date(selected + "T12:00:00").toLocaleDateString(undefined, {weekday:"long", month:"short", day:"numeric"});
+  $("live-heading").textContent = "On " + heading;
   $("live").innerHTML = live.map(x => x.html).join("") || (!ids.length ? '<div class="empty-state">Tick a sport above to see games.</div>'
-    : lastFailed ? '<div class="empty-state">Today’s games may be missing because some data didn’t load.</div>'
+    : lastFailed ? ' <div class="empty-state">Games may be missing because some data didn’t load.</div>'
     : (quickLive || quickClose || quickRanked || quickMustWin || quickPlayoffStakes) ? '<div class="empty-state">No games match the active quick filters.</div>'
-    : '<div class="empty-state">No games today.</div>');
+    : '<div class="empty-state">No games on this day.</div>');
   document.querySelectorAll("details.game").forEach(d => { if (opened.has(key(d))) d.open = true; });
 }
 
@@ -982,6 +996,21 @@ async function load(forceMeta = false, flash = false) {
   if (again) { again = false; load(); }
   else if (!document.hidden) timer = setTimeout(() => load(false), 60000);
 }
+
+function populateDaySelect() {
+  const select = $("day-select");
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(today); d.setDate(today.getDate() + i);
+    const value = localDateKey(d);
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = d.toLocaleDateString(undefined, {weekday:"long", month:"short", day:"numeric"}) + (i === 0 ? " (Today)" : "");
+    select.appendChild(option);
+  }
+  select.onchange = renderFromCache;
+}
+populateDaySelect();
 
 const allLabel = () => $("all").textContent = boxes.every(x => x.checked) ? "Unselect all sports" : "Select all sports";
 boxes.forEach(x => x.onchange = () => { savePrefs(); allLabel(); load(false); });
