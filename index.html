@@ -228,6 +228,17 @@ body[data-theme="gold"] .filters label,body[data-theme="gold"] .chip{background:
 .race-note{font-size:.82rem;color:var(--mute);margin:0 0 10px}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
 
+.team-link{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.team-link:focus-visible{outline:2px solid var(--gold)}
+#roster{width:min(760px,94vw);max-height:85vh;padding:0 16px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+#roster::backdrop{background:rgba(0,0,0,.55)}
+#roster header{position:sticky;top:0;background:var(--card);padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}
+#roster h2{margin:0;font-size:1.15rem}
+.player{padding:9px 0;border-bottom:1px solid var(--line)}
+.player small,.pstats{color:var(--mute);font-size:.8rem}
+.pstats{display:flex;flex-wrap:wrap;gap:3px 14px;margin-top:4px}
+.pstats b{color:var(--ink)}
+
 /* Full-page standings tracker */
 #standings-page{display:none;margin-top:8px}
 #standings-page.active{display:block}
@@ -569,7 +580,7 @@ async function getTop8(path, force = false) {
         const conf = currentConf !== "ALL" ? currentConf : (conferenceName(teamGroup) || teamGroup || "ALL");
         const playoffStatus = [x.note, x.status?.name, x.status?.description, team.record?.summary,
           ...((x.stats || []).filter(v => /playoff|clin|eliminat/i.test(v.name || v.abbreviation || "")).flatMap(v => [v.displayValue,v.description,v.value]))].filter(v => v != null).join(" ");
-        const meta = {seed:Number.isFinite(seedVal)?seedVal:NaN,wins,losses,ties,played:wins+losses+ties,conf,division:String(node.abbreviation || node.name || ""),teamName:team.displayName || team.name || "Unknown team",abbreviation:team.abbreviation || "",explicitlyEliminated:/eliminat|out of (the )?playoffs|not in playoff contention/i.test(playoffStatus),explicitlyClinched:/clinched|in playoffs|playoff berth/i.test(playoffStatus),pct:stat("winPercent") ?? stat("winPct"),gamesBack:stat("gamesBehind") ?? stat("gamesBack")};
+        const meta = {id,seed:Number.isFinite(seedVal)?seedVal:NaN,wins,losses,ties,played:wins+losses+ties,conf,division:String(node.abbreviation || node.name || ""),teamName:team.displayName || team.name || "Unknown team",abbreviation:team.abbreviation || "",explicitlyEliminated:/eliminat|out of (the )?playoffs|not in playoff contention/i.test(playoffStatus),explicitlyClinched:/clinched|in playoffs|playoff berth/i.test(playoffStatus),pct:stat("winPercent") ?? stat("winPct"),gamesBack:stat("gamesBehind") ?? stat("gamesBack")};
         if (Number.isFinite(meta.seed) && meta.seed >= 1) seedMap.set(id, meta.seed);
         metaMap.set(id, meta);
       }
@@ -1119,7 +1130,7 @@ function tableMarkup(title, entries, kind="team") {
     const rank = Number.isFinite(t.seed) && t.seed > 0 ? t.seed : i + 1;
     const record = t.wins != null && t.losses != null ? `${t.wins}-${t.losses}${t.ties ? `-${t.ties}` : ""}` : (t.record || "—");
     const status = t.explicitlyClinched ? "CLINCHED" : t.explicitlyEliminated ? "ELIMINATED" : "";
-    return `<tr class="${rank <= (kind === "team" ? 7 : 0) ? "playoff-line" : ""}"><td>${rank}. ${esc(t.teamName || t.name || "Unknown")}${status ? `<small class="race-tag"> · ${status}</small>` : ""}</td><td>${esc(record)}</td></tr>`;
+    return `<tr class="${rank <= (kind === "team" ? 7 : 0) ? "playoff-line" : ""}"><td>${rank}. ${kind === "team" && t.id ? `<button type="button" class="team-link" data-roster="${esc(t.id)}">${esc(t.teamName)}</button>` : esc(t.teamName || t.name || "Unknown")}${status ? `<small class="race-tag"> · ${status}</small>` : ""}</td><td>${esc(record)}</td></tr>`;
   }).join("");
   return `<div class="standings-table-wrap"><h3>${esc(title)}</h3><table class="standings-table"><thead><tr><th>${kind === "team" ? "Team" : "Rank / Name"}</th><th>W-L</th></tr></thead><tbody>${rows || '<tr><td colspan="2">No standings available.</td></tr>'}</tbody></table></div>`;
 }
@@ -1439,6 +1450,72 @@ document.addEventListener("keydown", ev => {
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) clearTimeout(timer);
   else if (!busy) load(false);
+});
+
+// Team roster popup: roster first, then each player's stats a few at a time.
+const rosterBox = document.body.appendChild(document.createElement("dialog"));
+rosterBox.id = "roster";
+let rosterRun = 0;
+rosterBox.addEventListener("close", () => rosterRun++);
+rosterBox.addEventListener("click", ev => { if (ev.target.closest("[data-close]") || ev.target === rosterBox) rosterBox.close(); });
+
+// Star power stand-in: season production, weighted roughly like fantasy scoring.
+function starScore(names, stats) {
+  const v = n => parseFloat(String(stats[names.indexOf(n)] ?? "").replace(/,/g, "")) || 0;
+  return v("avgPoints") + v("avgRebounds") + 1.5 * v("avgAssists")
+    + v("passingYards") / 25 + 4 * v("passingTouchdowns")
+    + (v("rushingYards") + v("receivingYards")) / 10 + 6 * (v("rushingTouchdowns") + v("receivingTouchdowns"))
+    + v("totalTackles") + 4 * v("sacks") + (names.includes("passingYards") ? 0 : 5 * v("interceptions"))
+    + 3 * v("fieldGoalsMade") * names.includes("extraPointsMade");
+}
+
+async function playerLine(path, id) {
+  const st = (await espn("/apis/common/v3/sports/" + path + "/athletes/" + id + "/overview")).statistics;
+  const split = st?.splits?.find(x => /regular/i.test(x.displayName)) || st?.splits?.[0];
+  if (!split?.stats?.length) return {html: "No stats recorded", score: 0};
+  const names = st.displayNames || st.labels || st.names || [];
+  return {score: starScore(st.names || [], split.stats), html: `<span>${esc(split.displayName)}:</span>` + split.stats.map((v,i) => `<span>${esc(names[i])} <b>${esc(v)}</b></span>`).join("")};
+}
+
+async function showRoster(path, id, name) {
+  const run = ++rosterRun;
+  rosterBox.innerHTML = `<header><h2>${esc(name)}</h2><button type="button" data-close>Close</button></header><div id="roster-body">Loading roster…</div>`;
+  if (!rosterBox.open) rosterBox.showModal();
+  const body = $("roster-body");
+  try {
+    const data = await espn(API + path + "/teams/" + id + "/roster");
+    if (run !== rosterRun) return;
+    // Football rosters arrive grouped by unit, basketball as a flat list.
+    const players = (data.athletes || []).flatMap(a => a.items || [a]);
+    if (!players.length) { body.textContent = "No roster is available for this team."; return; }
+    body.innerHTML = players.map(p => `<div class="player"><b>${esc(p.displayName || p.fullName)}</b> <small>${esc([p.jersey ? "#" + p.jersey : "", p.position?.abbreviation].filter(Boolean).join(" "))}</small><div class="pstats">Loading stats…</div></div>`).join("");
+    const cells = body.querySelectorAll(".pstats");
+    let next = 0;
+    const worker = async () => {
+      while (next < players.length && run === rosterRun) {
+        const i = next++;
+        try {
+          const line = await playerLine(path, players[i].id);
+          cells[i].innerHTML = line.html;
+          cells[i].parentNode.dataset.score = line.score;
+        }
+        catch { cells[i].textContent = "Stats unavailable"; }
+      }
+    };
+    await Promise.all(Array.from({length: 6}, worker));
+    if (run !== rosterRun) return;
+    body.append(...[...body.children].sort((a,b) => (+b.dataset.score || 0) - (+a.dataset.score || 0)));
+    rosterBox.scrollTop = 0;
+  } catch (err) {
+    if (run === rosterRun) body.textContent = "Couldn't load the roster. Close this and click the team again. (" + err.message + ")";
+  }
+}
+
+document.addEventListener("click", ev => {
+  const btn = ev.target.closest("[data-roster]");
+  if (!btn) return;
+  const sportId = btn.closest(".standings-section").id.replace("standings-", "");
+  showRoster(SPORTS[sportId].path, btn.dataset.roster, btn.textContent);
 });
 
 const opened = new Set(), cache = {};
