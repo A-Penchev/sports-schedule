@@ -199,11 +199,65 @@ body[data-theme="gold"] .filters label,body[data-theme="gold"] .chip{background:
   border-radius:4px;background:var(--must-bg);font-size:.9rem;line-height:1.45;white-space:pre-line;
 }
 .stakes-reason strong{display:block;margin-bottom:3px}
+.stakes-reason .conditional-elimination{margin-top:14px;padding-top:11px;border-top:1px solid var(--line)}
+.stakes-reason .conditional-elimination strong{font-weight:900;letter-spacing:.035em;margin-bottom:5px}
+.stakes-reason .conditional-elimination .condition-copy{white-space:pre-line}
 
 .status{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.84rem;color:var(--mute);margin-bottom:8px;padding-right:24px}
 .in .status{color:var(--live);font-weight:700}
 .live-dot{width:8px;height:8px;border-radius:50%;background:var(--live);flex:0 0 auto;animation:pulse 1.6s infinite}
+.state-pill,.importance-pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 8px;font-size:.67rem;font-weight:850;letter-spacing:.055em;line-height:1.5;white-space:nowrap}
+.state-pill.live{background:var(--live);color:#fff;box-shadow:0 0 0 2px var(--live-glow)}
+.state-pill.upcoming{background:var(--btn-hover);color:var(--mute);border:1px solid var(--line)}
+.state-pill.final{background:#68747c;color:#fff}
+.state-pill .live-dot{width:6px;height:6px;background:currentColor}
+.importance-pill{background:var(--gold-tint);color:var(--gold);border:1px solid var(--gold)}
+.importance-pill.high{background:var(--must-bg);color:var(--must-border);border-color:var(--must-border)}
+.importance-line{display:flex;justify-content:flex-end;margin-top:7px}
+.importance-note{font-size:.75rem;color:var(--hero-mute);margin:8px 0 0}
+#sec-race{margin:18px 0 22px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--today-bg);scroll-margin-top:64px}
+#sec-race h2{margin:0 0 12px;border:0;padding:0 0 0 12px;border-left:5px solid var(--gold)}
+.race-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.race-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.race-card h3{margin:0 0 8px;color:var(--ink)}
+.race-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:.88rem}
+.race-row:first-of-type{border-top:0}
+.race-team{min-width:0;font-weight:650}.race-team small{display:block;color:var(--mute);font-weight:400}
+.race-tag{font-size:.67rem;font-weight:800;white-space:nowrap;color:var(--good)}
+.race-tag.bubble{color:var(--orange)}
+.race-note{font-size:.82rem;color:var(--mute);margin:0 0 10px}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+
+/* Full-page standings tracker */
+#standings-page{display:none;margin-top:8px}
+#standings-page.active{display:block}
+#schedule-page.hidden{display:none}
+.standings-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 18px}
+.standings-jumps{position:sticky;top:8px;z-index:12;display:flex;flex-wrap:wrap;gap:7px;padding:9px;margin:12px 0 18px;background:var(--sticky-bg);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.standings-jumps a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;font-size:.86rem}
+.standings-jumps a:hover{background:var(--btn-hover)}
+.standings-section{scroll-margin-top:82px;margin:20px 0 28px}
+.standings-section>h2{margin:0 0 10px}
+.standings-section .standings-grid{margin-top:12px}
+.standings-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.standings-head h2{margin:18px 0 8px}
+.standings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:start}
+.standings-table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.standings-table-wrap h3{margin:2px 0 8px;color:var(--ink)}
+.standings-table{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}
+.standings-table th,.standings-table td{text-align:right;padding:7px 5px;border-bottom:1px solid var(--line);white-space:nowrap}
+.standings-table th:first-child,.standings-table td:first-child{text-align:left}
+.standings-table th{color:var(--mute);font-size:.72rem;text-transform:uppercase;letter-spacing:.04em}
+.standings-table tr:last-child td{border-bottom:0}
+.standings-table tr.playoff-line td:first-child{font-weight:800}
+.standings-table tr.cutoff-row td{border-bottom:2px solid var(--gold)}
+.standings-subnote{font-size:.82rem;color:var(--mute);margin:0 0 12px}
+.ufc-p4p-table tr.ufc-champion{background:var(--gold-tint)}
+.ufc-champion-name{font-weight:850;color:var(--gold)}
+.ufc-champion-tag,.ufc-interim-tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:5px;font-size:.68rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase}.ufc-champion-tag{background:var(--gold);color:#171717}.ufc-interim-tag{background:#8ab4f8;color:#102033}
+.ufc-p4p-table td:first-child{min-width:180px}
+.ufc-p4p-table th:last-child,.ufc-p4p-table td:last-child{white-space:normal;text-align:right;min-width:190px}
+@media(max-width:560px){body{padding:12px}.standings-table{font-size:.8rem}.standings-table th,.standings-table td{padding:6px 4px}}
 
 /* Pin / Watchlist star */
 .pin-btn{
@@ -261,6 +315,7 @@ mark{background:#ffd633;color:#14212b;padding:0 6px;border-radius:4px;font-weigh
 </head>
 <body>
 <main>
+<div id="schedule-page">
 <header class="hero">
 <div class="hero-head">
 <h1>Sports Schedule - next 7 days</h1>
@@ -269,6 +324,7 @@ mark{background:#ffd633;color:#14212b;padding:0 6px;border-radius:4px;font-weigh
 <button class="mode-btn" data-theme-set="lights">Lights</button>
 <button class="mode-btn" data-theme-set="gold">Gold</button>
 <button class="mode-btn" id="density-btn" title="Toggle compact layout">Compact</button>
+<button class="mode-btn" id="open-standings" type="button">Standings</button>
 </div>
 </div>
 <p id="updated" aria-live="polite">Loading… (press R to refresh)</p>
@@ -300,7 +356,7 @@ mark{background:#ffd633;color:#14212b;padding:0 6px;border-radius:4px;font-weigh
 <label class="chip"><input type="checkbox" id="chip-must-win"> Must Win</label>
 <label class="chip"><input type="checkbox" id="chip-playoff-stakes"> Playoff Stakes</label>
 </div>
-<div class="day-filter"><label for="day-select">Show games for</label><select id="day-select" aria-label="Filter games by day"><option value="all">All next 7 days</option></select></div>
+<div class="day-filter"><label for="day-select">Show games for</label><select id="day-select" aria-label="Filter games by day"><option value="all">All next 7 days</option></select></div><p class="importance-note">Game Importance is a transparent 0–100 heuristic based on available playoff stakes, rankings, close-game status and live status—not a prediction.</p>
 </header>
 
 <nav class="sticky-nav" aria-label="Jump to section">
@@ -318,6 +374,23 @@ mark{background:#ffd633;color:#14212b;padding:0 6px;border-radius:4px;font-weigh
 <section id="sec-ncaaf"><h2>🏈 NCAA football</h2><div id="ncaaf"></div></section>
 <section id="sec-ufc"><h2>🥊 UFC</h2><div id="ufc"></div></section>
 <section id="sec-tennis"><h2>🎾 TENNIS</h2><div id="tennis"></div></section>
+</div>
+<section id="standings-page" aria-label="League standings">
+  <header class="hero">
+    <div class="hero-head"><h1>League Standings</h1><div class="mode-controls"><button class="mode-btn" id="back-schedule">← Back to Schedule</button></div></div>
+    <p id="standings-updated">Current standings and rankings</p>
+  </header>
+  <div class="standings-toolbar"><button id="refresh-standings" type="button">Refresh all standings</button></div>
+  <p class="standings-subnote">Choose a sport from the navigation to jump to its standings. Every sport is shown below; leagues without conferences use their official ranking or division structure.</p>
+  <nav class="standings-jumps" aria-label="Jump to sport standings">
+    <a href="#standings-nfl">🏈 NFL</a><a href="#standings-nba">🏀 NBA</a><a href="#standings-ncaaf">🏈 NCAA Football</a><a href="#standings-ufc">🥊 UFC</a><a href="#standings-tennis">🎾 ATP Tennis</a>
+  </nav>
+  <section class="standings-section" id="standings-nfl"><h2>🏈 NFL</h2><p class="standings-subnote">AFC and NFC standings</p><div id="standings-nfl-content" class="standings-grid"><div class="empty-state">Loading NFL standings…</div></div></section>
+  <section class="standings-section" id="standings-nba"><h2>🏀 NBA</h2><p class="standings-subnote">Eastern and Western Conference standings</p><div id="standings-nba-content" class="standings-grid"><div class="empty-state">Loading NBA standings…</div></div></section>
+  <section class="standings-section" id="standings-ncaaf"><h2>🏈 NCAA Football</h2><p class="standings-subnote">Conference standings across FBS</p><div id="standings-ncaaf-content" class="standings-grid"><div class="empty-state">Loading NCAA standings…</div></div></section>
+  <section class="standings-section" id="standings-ufc"><h2>🥊 UFC</h2><p class="standings-subnote">Rankings by weight division</p><div id="standings-ufc-content" class="standings-grid"><div class="empty-state">Loading UFC rankings…</div></div></section>
+  <section class="standings-section" id="standings-tennis"><h2>🎾 ATP Tennis</h2><p class="standings-subnote">Men’s singles world rankings</p><div id="standings-tennis-content" class="standings-grid"><div class="empty-state">Loading ATP rankings…</div></div></section>
+</section>
 </main>
 <script>
 window.onerror = message => document.getElementById("updated").textContent = "Page error: " + message;
@@ -450,89 +523,152 @@ const dayName = d => new Date(d).toLocaleDateString(undefined, {weekday: "long",
 function periodText(s) {
   const {state, detail, shortDetail} = s.type;
   if (state === "pre") return startLabel(s.date);
-  if (state === "post") return shortDetail;
-  if (/half|end|delay/i.test(detail)) return "Live: " + shortDetail;
+  if (state === "post") return "";
+  if (/half|end|delay|break|intermission/i.test(detail)) return shortDetail || detail;
   const p = s.period > 4 ? "Overtime" + (s.period > 5 ? " " + (s.period - 4) : "") : "Quarter " + s.period;
-  return "Live: " + p + ", " + s.displayClock + " left";
+  return p + (s.displayClock ? ", " + s.displayClock + " left" : "");
 }
 
 // Standings and playoff context. All labels are derived from the current ESPN
 // standings feed; there are no season-, date-, or matchup-specific overrides.
 const seeds = {}, standingsMeta = {}, cutoffWins = {}, seedsFetchedAt = {};
 async function getTop8(path, force = false) {
-  if (path === "football/college-football") return;
   if (!force && seeds[path] && Date.now() - (seedsFetchedAt[path] || 0) < META_TTL_MS) return;
   try {
-    const data = await espn("/apis/v2/sports/" + path + "/standings");
-    const cutoff = PLAYOFF_CUTOFF[path] || 8;
-    const seedMap = new Map();
-    const metaMap = new Map();
-    const confCutoffs = {};
-
-    const walkConf = (node, inheritedConf = "ALL") => {
-      const nodeName = String(node.abbreviation || node.name || "");
-      const currentConf = /conference|\bafc\b|\bnfc\b|eastern|western/i.test(nodeName)
-        ? nodeName : inheritedConf;
-      for (const x of node.standings?.entries || []) {
-        const id = String(x.team.id);
-        const stat = name => x.stats?.find(v => v.name === name)?.value;
-        const seed = Number(stat("playoffSeed"));
-        const wins = Number(stat("wins") ?? 0);
-        const losses = Number(stat("losses") ?? 0);
-        const ties = Number(stat("ties") ?? 0);
-        const played = wins + losses + ties;
-
-        // ESPN standings can expose elimination/clinching state separately from
-        // the numeric seed. Preserve it: a team can be eliminated on tiebreakers
-        // even when a simple maximum-wins comparison looks borderline.
-        const playoffStatus = [
-          x.note, x.status?.name, x.status?.description, x.team?.record?.summary,
-          ...((x.stats || []).filter(v => /playoff|clin|eliminat/i.test(v.name || v.abbreviation || ""))
-            .flatMap(v => [v.displayValue, v.description, v.value]))
-        ].filter(v => v != null).join(" ");
-        const explicitlyEliminated = /eliminat|out of (the )?playoffs|not in playoff contention/i.test(playoffStatus);
-        const explicitlyClinched = /clinched|in playoffs|playoff berth/i.test(playoffStatus);
-
-        if (Number.isFinite(seed) && seed >= 1) seedMap.set(id, seed);
-        metaMap.set(id, {seed, wins, losses, ties, played, conf: currentConf,
-          explicitlyEliminated, explicitlyClinched});
-        if (seed === cutoff) confCutoffs[currentConf] = wins;
-      }
-      for (const child of node.children || []) walkConf(child, currentConf);
+    // College football's default standings response can be scoped to one conference.
+    // Request the full FBS group as well, then traverse every group/child node returned.
+    let data = await espn("/apis/v2/sports/" + path + "/standings?level=3" + (path === "football/college-football" ? "&group=80" : ""));
+    const seedMap = new Map(), metaMap = new Map(), confCutoffs = {};
+    const conferenceName = value => {
+      const n = String(value || "").trim();
+      if (/^(eastern|east)$/i.test(n)) return "Eastern Conference";
+      if (/^(western|west)$/i.test(n)) return "Western Conference";
+      if (/\b(afc|nfc)\b/i.test(n)) return /\bafc\b/i.test(n) ? "AFC" : "NFC";
+      if (/conference/i.test(n) || /\b(big ten|big 12|sec|acc|pac-?12|mountain west|sun belt|american|independent|conference usa|mid-american)\b/i.test(n)) return n;
+      return "";
     };
-    walkConf(data);
+    const seen = new Set();
+    const walk = (node, inheritedConf = "ALL") => {
+      if (!node || typeof node !== "object") return;
+      const candidates = [node.name, node.abbreviation, node.shortName, node.group?.name, node.group?.abbreviation];
+      let currentConf = inheritedConf;
+      for (const value of candidates) { const found = conferenceName(value); if (found) { currentConf = found; break; } }
+      // Visit child conference/division nodes first so their labels win over
+      // any aggregate root-level entries that may repeat the same teams.
+      for (const key of ["children","groups","divisions"]) if (Array.isArray(node[key])) node[key].forEach(child => walk(child,currentConf));
+      const entries = node.standings?.entries || node.entries || [];
+      if (Array.isArray(entries)) for (const x of entries) {
+        const team = x.team || x.athlete || {};
+        const id = String(team.id ?? x.id ?? "");
+        if (!id || seen.has(id)) continue;
+        seen.add(id);
+        const stat = name => x.stats?.find(v => v.name === name || v.abbreviation === name)?.value;
+        const seedVal = Number(stat("playoffSeed") ?? stat("rank"));
+        const wins = Number(stat("wins") ?? 0), losses = Number(stat("losses") ?? 0), ties = Number(stat("ties") ?? 0);
+        const teamGroup = team.group?.name || team.groups?.[0]?.name || team.conference?.name || x.group?.name || "";
+        const conf = currentConf !== "ALL" ? currentConf : (conferenceName(teamGroup) || teamGroup || "ALL");
+        const playoffStatus = [x.note, x.status?.name, x.status?.description, team.record?.summary,
+          ...((x.stats || []).filter(v => /playoff|clin|eliminat/i.test(v.name || v.abbreviation || "")).flatMap(v => [v.displayValue,v.description,v.value]))].filter(v => v != null).join(" ");
+        const meta = {seed:Number.isFinite(seedVal)?seedVal:NaN,wins,losses,ties,played:wins+losses+ties,conf,division:String(node.abbreviation || node.name || ""),teamName:team.displayName || team.name || "Unknown team",abbreviation:team.abbreviation || "",explicitlyEliminated:/eliminat|out of (the )?playoffs|not in playoff contention/i.test(playoffStatus),explicitlyClinched:/clinched|in playoffs|playoff berth/i.test(playoffStatus),pct:stat("winPercent") ?? stat("winPct"),gamesBack:stat("gamesBehind") ?? stat("gamesBack")};
+        if (Number.isFinite(meta.seed) && meta.seed >= 1) seedMap.set(id, meta.seed);
+        metaMap.set(id, meta);
+      }
+    };
+    walk(data);
+    // If a feed wraps the actual tree under a league or sport property, inspect those too.
+    if (!metaMap.size) for (const key of ["sports","leagues","groups","children"]) if (Array.isArray(data[key])) data[key].forEach(x=>walk(x,"ALL"));
 
-    if (seedMap.size || metaMap.size) {
-      seeds[path] = seedMap;
-      standingsMeta[path] = metaMap;
-      cutoffWins[path] = confCutoffs;
-      seedsFetchedAt[path] = Date.now();
+    // Build a real playoff-line threshold for each conference from the full
+    // standings response. ESPN often omits playoffSeed and the previous code
+    // never populated cutoffWins, which silently disabled NFL/NBA stakes.
+    const byConference = new Map();
+    for (const [id, meta] of metaMap) {
+      const conf = meta.conf || "ALL";
+      if (!byConference.has(conf)) byConference.set(conf, []);
+      byConference.get(conf).push([id, meta]);
     }
-  } catch (err) {
-    // Keep the last successful standings snapshot if ESPN is temporarily unavailable.
-  }
+    const playoffPlaces = PLAYOFF_CUTOFF[path] || 0;
+    for (const [conf, rows] of byConference) {
+      rows.sort((a,b) => {
+        const pctA = a[1].wins / Math.max(1,a[1].played);
+        const pctB = b[1].wins / Math.max(1,b[1].played);
+        return pctB-pctA || b[1].wins-a[1].wins || a[1].losses-b[1].losses;
+      });
+      rows.forEach(([id, meta], index) => {
+        if (!Number.isFinite(meta.seed) || meta.seed <= 0) meta.seed = index + 1;
+        if (playoffPlaces && index === playoffPlaces - 1) confCutoffs[conf] = meta.wins;
+      });
+    }
+    if (seedMap.size || metaMap.size) {
+      seeds[path] = seedMap; standingsMeta[path] = metaMap; cutoffWins[path] = confCutoffs; seedsFetchedAt[path] = Date.now();
+    }
+  } catch (err) { /* Keep the last successful standings snapshot if ESPN is temporarily unavailable. */ }
 }
-
 function playoffTeamStatus(path, competitor) {
   const totalGames = SEASON_GAMES[path];
   const meta = standingsMeta[path]?.get(String(competitor.team?.id));
   if (!totalGames || !meta) return null;
-  const cutoff = cutoffWins[path]?.[meta.conf];
-  if (typeof cutoff !== "number") return null;
+  const conferenceTeams = [...(standingsMeta[path]?.values() || [])]
+    .filter(team => team.conf === meta.conf);
+  const playoffPlaces = PLAYOFF_CUTOFF[path] || 0;
+  if (!playoffPlaces || conferenceTeams.length <= playoffPlaces) return null;
   const remaining = Math.max(0, totalGames - meta.played);
   const maxWins = meta.wins + remaining;
   const maxWinsAfterLoss = meta.wins + Math.max(0, remaining - 1);
-  const mathematicallyEliminated = maxWins < cutoff;
-  const eliminated = Boolean(meta.explicitlyEliminated || mathematicallyEliminated);
+
+  // Conservative mathematical-elimination test: count only teams that have
+  // already banked MORE wins than this team's absolute maximum. Tied records
+  // are not counted because tiebreakers are not fully simulated. This avoids
+  // calling a game Must-Win merely because a team falls below today's cutoff.
+  const teamsAheadNow = conferenceTeams.filter(team => team !== meta && team.wins > maxWins).length;
+  const teamsAheadAfterLoss = conferenceTeams.filter(team => team !== meta && team.wins > maxWinsAfterLoss).length;
+  const eliminated = Boolean(meta.explicitlyEliminated || teamsAheadNow >= playoffPlaces);
+  const lossEliminates = remaining > 0 && !eliminated && teamsAheadAfterLoss >= playoffPlaces;
   return {
-    meta, cutoff, remaining, maxWins,
+    meta, remaining, maxWins, maxWinsAfterLoss,
     eliminated,
-    // Never label a team Must-Win once ESPN marks it eliminated. Also require
-    // a remaining game and a genuine one-loss elimination scenario.
-    mustWin: remaining > 0 && !eliminated &&
-      maxWins >= cutoff && maxWinsAfterLoss < cutoff,
-    inRace: !eliminated && (meta.seed > 0 || maxWins >= cutoff)
+    mustWin: lossEliminates,
+    inRace: !eliminated && teamsAheadNow < playoffPlaces
   };
+}
+
+function getNflConditionalElimination(competitor) {
+  const path = "football/nfl";
+  const status = playoffTeamStatus(path, competitor);
+  const teamName = competitor.team?.displayName || competitor.team?.name || "This team";
+  if (!status || status.eliminated || status.mustWin) return "";
+  const {meta, maxWinsAfterLoss} = status;
+  const conferenceTeams = [...(standingsMeta[path]?.values() || [])]
+    .filter(team => team.conf === meta.conf && team.teamName !== meta.teamName);
+  if (!conferenceTeams.length || !Number.isFinite(maxWinsAfterLoss)) {
+    return "Current conference standings are unavailable, so the exact elimination conditions cannot be calculated.";
+  }
+
+  const alreadyAhead = conferenceTeams.filter(team => team.wins > maxWinsAfterLoss);
+  const needed = Math.max(0, PLAYOFF_CUTOFF[path] - alreadyAhead.length);
+  const possible = conferenceTeams
+    .map(team => {
+      const remaining = Math.max(0, SEASON_GAMES[path] - team.played);
+      const winsNeeded = Math.max(0, maxWinsAfterLoss + 1 - team.wins);
+      return {...team, remaining, winsNeeded};
+    })
+    .filter(team => team.winsNeeded > 0 && team.winsNeeded <= team.remaining)
+    .sort((a,b) => b.wins-a.wins || a.winsNeeded-b.winsNeeded);
+
+  if (needed <= 0) {
+    return `A loss would leave ${teamName} with at most ${maxWinsAfterLoss} wins, and ${alreadyAhead.length} conference teams are already guaranteed to finish with more.`;
+  }
+  if (possible.length < needed) {
+    return `A loss would leave ${teamName} with at most ${maxWinsAfterLoss} wins. Based on current records, fewer than ${needed} additional conference teams can reach ${maxWinsAfterLoss + 1} wins, so a loss alone plus wins-only scenarios does not currently establish elimination.`;
+  }
+
+  const list = possible.map(team =>
+    `${team.teamName} (${team.winsNeeded} win${team.winsNeeded === 1 ? "" : "s"} needed from ${team.remaining} remaining)`
+  ).join("; ");
+  const guaranteedText = alreadyAhead.length
+    ? `${alreadyAhead.length} teams are already guaranteed to finish ahead: ${alreadyAhead.map(t => t.teamName).join(", ")}. `
+    : "";
+  return `If ${teamName} loses, it can finish with at most ${maxWinsAfterLoss} wins. It is eliminated if at least ${needed} more ${meta.conf} teams finish with ${maxWinsAfterLoss + 1}+ wins. ${guaranteedText}Teams that can still reach that mark: ${list}. This is a wins-based scenario; tied records and NFL tiebreakers can change the outcome.`;
 }
 
 function getMustWinTeams(e) {
@@ -581,6 +717,17 @@ function getCollegeFootballStakeInfo(e, competitors) {
   if (isBowl && !isCfpPlayoff) return null;
 
   const [a, b] = competitors;
+  // Every CFP bracket game is single-elimination: a loss ends that team's
+  // national-title contention, so it is a true Must Win under the app rule.
+  if (isCfpPlayoff) {
+    const teams = competitors.map(c => c.team?.displayName || c.team?.name || "Unknown team");
+    return {
+      label: "MUST-WIN",
+      teams,
+      reason: "This is a College Football Playoff elimination game. The losing team is immediately eliminated from the national championship race."
+    };
+  }
+
   const rankA = getCfpRank(a.team), rankB = getCfpRank(b.team);
   const confA = collegeConference(a), confB = collegeConference(b);
   const reasons = [];
@@ -632,7 +779,8 @@ function getStakeInfo(e) {
       label: "MUST-WIN",
       teams: mustWinTeams,
       reason: "A loss by " + mustWinTeams.join(" or ") +
-        " would put that team below the current playoff cutoff on maximum possible wins, based on current standings. Tiebreakers are not fully simulated."
+        " would mathematically eliminate that team: at least " + PLAYOFF_CUTOFF[e.path] +
+        " teams in its conference have already secured more wins than it could finish with. Tied-win tiebreakers are not counted."
     };
   }
 
@@ -665,14 +813,23 @@ function getStakeInfo(e) {
     const names = bubbleIndexes.map(i =>
       competitors[i].team?.displayName || competitors[i].team?.name || "A playoff contender"
     );
+    const baseReason = e.path === "basketball/nba"
+      ? names.join(" and ") + (names.length === 1 ? " is" : " are") +
+        " near the 10th seed, the final play-in position in the conference. This game can affect that team's ability to enter or hold a play-in spot, even when the opponent is higher in the standings. Teams comfortably outside the 9th-11th range are not treated as contenders. Exact tiebreaker scenarios are not fully simulated."
+      : names.join(" and ") + (names.length === 1 ? " is" : " are") +
+        " near the current playoff cutoff, so this result can materially affect their playoff position. The opponent does not also need to be near the cutoff. Exact tiebreaker scenarios are not fully simulated.";
     return {
       label: "PLAYOFF STAKES",
       teams: names,
-      reason: e.path === "basketball/nba"
-        ? names.join(" and ") + (names.length === 1 ? " is" : " are") +
-          " near the 10th seed, the final play-in position in the conference. This game can affect that team's ability to enter or hold a play-in spot, even when the opponent is higher in the standings. Teams comfortably outside the 9th-11th range are not treated as contenders. Exact tiebreaker scenarios are not fully simulated."
-        : names.join(" and ") + (names.length === 1 ? " is" : " are") +
-          " near the current playoff cutoff, so this result can materially affect their playoff position. The opponent does not also need to be near the cutoff. Exact tiebreaker scenarios are not fully simulated."
+      reason: baseReason,
+      conditionalElimination: e.path === "football/nfl"
+        ? names.map(name => {
+            const competitor = competitors.find(c =>
+              (c.team?.displayName || c.team?.name || "") === name
+            );
+            return competitor ? getNflConditionalElimination(competitor) : "";
+          }).filter(Boolean).join("\\n\\n")
+        : ""
     };
   }
   return null;
@@ -776,7 +933,9 @@ bindQuickFilter("chip-must-win", v => quickMustWin = v);
 bindQuickFilter("chip-playoff-stakes", v => quickPlayoffStakes = v);
 
 function statusPrefix(state) {
-  return state === "in" ? '<span class="live-dot" aria-hidden="true"></span>' : "";
+  if (state === "in") return '<span class="state-pill live"><span class="live-dot" aria-hidden="true"></span>LIVE NOW</span>';
+  if (state === "post") return '<span class="state-pill final">FINAL</span>';
+  return '<span class="state-pill upcoming">UP NEXT</span>';
 }
 function pinBtn(id) {
   const on = pins.has(String(id));
@@ -815,6 +974,28 @@ function isClose(e) {
   return Math.abs(x - y) <= (e.path.includes("basketball") ? 10 : 8);
 }
 
+// Transparent heuristic, not a betting prediction: scores use only available
+// standings, rankings, game state, close-game status and event labels.
+function gameImportance(e) {
+  let score = 25;
+  const reasons = [];
+  const stakes = getStakeInfo(e);
+  if (stakes?.label === "MUST-WIN") { score += 45; reasons.push("loss-elimination scenario"); }
+  else if (stakes?.label === "PLAYOFF STAKES") { score += 30; reasons.push("playoff implications"); }
+  if (isElite(e)) { score += 20; reasons.push("ranked/top-seed matchup"); }
+  else if (e.path === "tennis/atp" && e.competitions[0].competitors.some(p => (ranks.get(String(p.athlete?.id || p.id)) || 999) <= 25)) { score += 8; reasons.push("top-25 player involved"); }
+  if (isClose(e)) { score += 10; reasons.push("close live game"); }
+  if (e.status.type.state === "in") { score += 5; reasons.push("currently live"); }
+  if (e.path === "mma/ufc" && /\bUFC\s+\d{3}\b/i.test(e.cardName || "")) { score += 12; reasons.push("numbered UFC event"); }
+  score = Math.min(100, score);
+  const tier = score >= 75 ? "high" : score >= 55 ? "notable" : "standard";
+  return {score, tier, reason: reasons.length ? reasons.join(" · ") : "Regular-season or unranked matchup"};
+}
+function importanceMarkup(e) {
+  const item = gameImportance(e);
+  return `<div class="importance-line" title="${esc(item.reason)}"><span class="importance-pill${item.tier === "high" ? " high" : ""}">IMPORTANCE ${item.score}/100</span></div>`;
+}
+
 function passesQuickFilters(e) {
   // Quick filters are additive: when multiple chips are selected, show the
   // union of matching games (OR), not only games matching every chip (AND).
@@ -834,28 +1015,28 @@ function passesQuickFilters(e) {
 function fight(e, sportId) {
   const c = e.competitions[0], {state, shortDetail} = e.status.type;
   const isPPV = /\bUFC\s+\d{3}\b/i.test(e.cardName || "");
-  const label = state === "pre" ? startLabel(e.date) : (state === "in" ? "Live: " : "") + (shortDetail || e.status.type.detail || "");
+  const label = state === "pre" ? startLabel(e.date) : (state === "post" ? "" : (shortDetail || e.status.type.detail || ""));
   const fighters = (c.competitors || []).map(p => {
     const outcome = state === "post" ? (p.winner ? " winner" : " loser") : "";
     const rec = p.records?.[0]?.summary || "";
     const name = p.athlete?.displayName || p.athlete?.shortName || "TBA";
     return `<div class="team${outcome}"><span class="team-name">${esc(name)}${rec ? `<small>${esc(rec)}</small>` : ""}${p.winner ? " ✓" : ""}</span></div>`;
   }).join("");
-  return `<article class="game ${esc(state)}${isPPV ? " ppv" : ""}">${pinBtn(e.id)}<div class="status">${statusPrefix(state)}${leagueBadge(sportId, isPPV)}${esc(e.cardName || "UFC")}, ${esc(label)}</div>${fighters}</article>`;
+  return `<article class="game ${esc(state)}${isPPV ? " ppv" : ""}">${pinBtn(e.id)}<div class="status">${statusPrefix(state)}${leagueBadge(sportId, isPPV)}${esc(e.cardName || "UFC")}${label ? ", " + esc(label) : ""}</div>${fighters}${importanceMarkup(e)}</article>`;
 }
 
 function match(e, sportId) {
   const c = e.competitions[0], {state, shortDetail} = e.status.type;
   const rank = p => ranks.get(String(p.athlete?.id || p.id));
   const elite = isElite(e);
-  const label = state === "pre" ? startLabel(e.date) : (state === "in" ? "Live: " : "") + shortDetail;
+  const label = state === "pre" ? startLabel(e.date) : (state === "post" ? "" : shortDetail);
   const players = c.competitors.map(p => {
     const outcome = state === "post" ? (p.winner ? " winner" : " loser") : "";
     const sets = (p.linescores || []).map(x => `<span>${esc(x.value)}</span>`).join("");
     return `<div class="team${outcome}"><span class="team-name">${esc(p.athlete?.displayName || "To be decided")}${rank(p) ? `<small${rank(p) <= 25 ? ' class="top"' : ""}>(${rank(p)})</small>` : ""}${p.winner ? " ✓" : ""}</span>
     <span class="score set-scores">${sets}</span></div>`;
   }).join("");
-  return `<article class="game ${state}${elite ? " elite" : ""}">${pinBtn(e.id)}<div class="status">${statusPrefix(state)}${leagueBadge(sportId)}${esc(e.tourney)}, ${esc(label)}</div>${players}</article>`;
+  return `<article class="game ${state}${elite ? " elite" : ""}">${pinBtn(e.id)}<div class="status">${statusPrefix(state)}${leagueBadge(sportId)}${esc(e.tourney)}${label ? ", " + esc(label) : ""}</div>${players}${importanceMarkup(e)}</article>`;
 }
 
 function card(e, sportId) {
@@ -886,7 +1067,7 @@ function card(e, sportId) {
   const broadcast = comp.broadcasts?.[0]?.names?.join(", ") || "";
   const venue = comp.venue?.fullName || "";
   const metaLine = [broadcast && `📺 ${broadcast}`, venue && `📍 ${venue}`].filter(Boolean).join(" · ");
-  return `<details class="game ${esc(state)}${elite ? " elite" : ""}${mustWin ? " must-win" : ""}${isClose(e) ? " close" : ""}" data-id="${esc(e.id)}" data-path="${e.path}" data-meta="${esc(metaLine)}" data-stakes-reason="${esc(stakeInfo?.reason || "")}" data-stakes-label="${esc(stakeInfo?.label || "")}" data-stakes-teams="${esc((stakeInfo?.teams || []).join(", "))}">${pinBtn(e.id)}<summary><div class="status">${statusPrefix(state)}${leagueBadge(sportId)}${stakeInfo ? `<span class="${mustWin ? "must-badge" : "stakes-badge"}">${esc(stakeInfo.label)}</span>` : ""}${isClose(e) ? "<mark>CLOSE GAME</mark> " : ""}${esc(periodText(status))}</div>${teams}</summary><div class="more"></div></details>`;
+  return `<details class="game ${esc(state)}${elite ? " elite" : ""}${mustWin ? " must-win" : ""}${isClose(e) ? " close" : ""}" data-id="${esc(e.id)}" data-path="${e.path}" data-meta="${esc(metaLine)}" data-stakes-reason="${esc(stakeInfo?.reason || "")}" data-stakes-label="${esc(stakeInfo?.label || "")}" data-stakes-teams="${esc((stakeInfo?.teams || []).join(", "))}" data-conditional-elimination="${esc(stakeInfo?.conditionalElimination || "")}">${pinBtn(e.id)}<summary><div class="status">${statusPrefix(state)}${leagueBadge(sportId)}${stakeInfo ? `<span class="${mustWin ? "must-badge" : "stakes-badge"}">${esc(stakeInfo.label)}</span>` : ""}${isClose(e) ? "<mark>CLOSE GAME</mark> " : ""}${esc(periodText(status))}</div>${teams}</summary>${importanceMarkup(e)}<div class="more"></div></details>`;
 }
 
 function localDateKey(value) {
@@ -897,8 +1078,22 @@ function selectedDayEvents(events) {
   const selected = $("day-select").value;
   return selected === "all" ? events : events.filter(e => localDateKey(e.date) === selected);
 }
+function featuredDayEvents(events) {
+  // In the default all-days view, keep the featured panel focused on today.
+  const selected = $("day-select").value;
+  return selected === "all"
+    ? events.filter(e => localDateKey(e.date) === localDateKey(new Date()))
+    : selectedDayEvents(events);
+}
 function byDay(events) {
-  const filtered = selectedDayEvents(events).filter(passesQuickFilters);
+  const selected = $("day-select").value;
+  const today = localDateKey(new Date());
+  // With All next 7 days selected, the featured panel already shows today;
+  // sport sections therefore start with the rest of the week.
+  const weekEvents = selected === "all"
+    ? events.filter(e => localDateKey(e.date) > today)
+    : selectedDayEvents(events);
+  const filtered = weekEvents.filter(passesQuickFilters);
   if (!filtered.length) return `<div class="empty-state">${events.length ? "No games match the active quick filters." : "No games listed in the next 7 days."}</div>`;
   const groups = {};
   [...filtered].sort((a, b) => new Date(a.date) - new Date(b.date))
@@ -918,6 +1113,206 @@ function savePrefs() {
   try { localStorage.setItem(PREF_KEY, JSON.stringify(boxes.filter(x => x.checked).map(x => x.value))); } catch {}
 }
 
+
+function tableMarkup(title, entries, kind="team") {
+  const rows = entries.map((t, i) => {
+    const rank = Number.isFinite(t.seed) && t.seed > 0 ? t.seed : i + 1;
+    const record = t.wins != null && t.losses != null ? `${t.wins}-${t.losses}${t.ties ? `-${t.ties}` : ""}` : (t.record || "—");
+    const status = t.explicitlyClinched ? "CLINCHED" : t.explicitlyEliminated ? "ELIMINATED" : "";
+    return `<tr class="${rank <= (kind === "team" ? 7 : 0) ? "playoff-line" : ""}"><td>${rank}. ${esc(t.teamName || t.name || "Unknown")}${status ? `<small class="race-tag"> · ${status}</small>` : ""}</td><td>${esc(record)}</td></tr>`;
+  }).join("");
+  return `<div class="standings-table-wrap"><h3>${esc(title)}</h3><table class="standings-table"><thead><tr><th>${kind === "team" ? "Team" : "Rank / Name"}</th><th>W-L</th></tr></thead><tbody>${rows || '<tr><td colspan="2">No standings available.</td></tr>'}</tbody></table></div>`;
+}
+function teamConference(t, sportId) {
+  let conf = String(t.conf || "").trim();
+  if (sportId === "nba" && /^(east|eastern)$/i.test(conf)) return "Eastern Conference";
+  if (sportId === "nba" && /^(west|western)$/i.test(conf)) return "Western Conference";
+  if (sportId === "nfl" && /^(american|afc)$/i.test(conf)) return "AFC";
+  if (sportId === "nfl" && /^(national|nfc)$/i.test(conf)) return "NFC";
+  return conf;
+}
+function renderTeamConferences(sportId, content) {
+  const sport = SPORTS[sportId];
+  const entries = [...(standingsMeta[sport.path]?.values() || [])];
+  const groups = new Map();
+  entries.forEach(t => {
+    let conf = teamConference(t,sportId);
+    if (!conf || conf === "ALL") conf = sportId === "nba" ? "Conference not supplied" : sportId === "nfl" ? "Conference not supplied" : "Other / conference not supplied";
+    if (!groups.has(conf)) groups.set(conf, []);
+    groups.get(conf).push(t);
+  });
+  for (const teams of groups.values()) teams.sort((a,b) => (Number.isFinite(a.seed)?a.seed:999)-(Number.isFinite(b.seed)?b.seed:999) || b.wins-a.wins || a.losses-b.losses || a.teamName.localeCompare(b.teamName));
+  // A single unnamed NBA bucket is not useful: keep all teams visible and flag the feed issue.
+  const order = sportId === "nfl" ? ["AFC","NFC"] : sportId === "nba" ? ["Eastern Conference","Western Conference"] : [...groups.keys()].sort();
+  const panels = [...order.filter(k=>groups.has(k)), ...[...groups.keys()].filter(k=>!order.includes(k))].map(k=>tableMarkup(k,groups.get(k),"team"));
+  content.innerHTML = panels.join("") || '<div class="empty-state">Standings are not available from the current data feed. Try Refresh all standings.</div>';
+  return entries.length;
+}
+function countryName(x) {
+  const a = x.athlete || x.player || x;
+  // ESPN's ATP ranking feed supplies the readable country in flagAltText and
+  // an ISO-3 code in citizenshipCountry. Never render the flag image URL.
+  const direct = [a.flagAltText, x.flagAltText, a.countryName, a.nationalityName,
+    a.citizenshipCountryName, a.country?.displayName, a.country?.name,
+    a.nationality?.displayName, a.nationality?.name,
+    a.citizenship?.displayName, a.citizenship?.name];
+  for (const value of direct) {
+    if (typeof value === 'string' && value.trim()) return value.trim().replace(/^flag of\s+/i, '');
+  }
+  const iso = String(a.citizenshipCountry || a.countryCode || a.nationalityCode || '').toUpperCase();
+  const countries = {GER:'Germany',ITA:'Italy',ESP:'Spain',USA:'United States',RUS:'Russia',FRA:'France',SRB:'Serbia',GBR:'United Kingdom',AUS:'Australia',CAN:'Canada',ARG:'Argentina',BRA:'Brazil',NOR:'Norway',GRE:'Greece',CRO:'Croatia',POL:'Poland',JPN:'Japan',KAZ:'Kazakhstan',BUL:'Bulgaria',CZE:'Czechia',DEN:'Denmark',SUI:'Switzerland',AUT:'Austria',BEL:'Belgium',NED:'Netherlands',CHI:'Chile',POR:'Portugal',UKR:'Ukraine',HUN:'Hungary',ROU:'Romania',SWE:'Sweden',FIN:'Finland',TUN:'Tunisia',CHN:'China'};
+  if (countries[iso]) return countries[iso];
+  const birthplace = a.birthPlace?.summary || a.birthplace?.summary || '';
+  if (typeof birthplace === 'string' && birthplace.includes(',')) return birthplace.split(',').slice(-1)[0].trim().replace(/\b(USA|US)\b/, 'United States');
+  return '—';
+}
+async function loadStandingsSport(sportId, force=false) {
+  const content = $("standings-" + sportId + "-content");
+  content.innerHTML = '<div class="empty-state">Loading current standings…</div>';
+  try {
+    const sport = SPORTS[sportId];
+    if (sportId === "nfl" || sportId === "nba") {
+      await getTop8(sport.path, force);
+      renderTeamConferences(sportId, content);
+    } else if (sportId === "ncaaf") {
+      await getTop8(sport.path, force);
+      const entries = [...(standingsMeta[sport.path]?.values() || [])];
+      const groups = new Map();
+      entries.forEach(t => { const conf = teamConference(t,sportId); if (conf && conf !== "ALL") { if (!groups.has(conf)) groups.set(conf,[]); groups.get(conf).push(t); } });
+      for (const teams of groups.values()) teams.sort((a,b)=>b.wins-a.wins || a.losses-b.losses || a.teamName.localeCompare(b.teamName));
+      if (groups.size > 1 || (groups.size === 1 && groups.keys().next().value !== "PAC-12" && groups.keys().next().value !== "Pac-12")) {
+        content.innerHTML = [...groups].sort((a,b)=>a[0].localeCompare(b[0])).map(([conf,teams])=>tableMarkup(conf,teams,"team")).join("");
+      } else {
+        // If the API's conference-scoped response is incomplete, show the complete national CFP ranking rather than mislabel one conference as all FBS.
+        const data = await espn(API + "football/college-football/rankings");
+        const ranking = (data.rankings || []).find(r => /playoff|committee|cfp/i.test(r.name || r.shortName || "")) || data.rankings?.[0];
+        const teams = (ranking?.ranks || []).map(x => ({seed:Number(x.current ?? x.rank ?? x.ranking),teamName:x.team?.displayName || x.team?.name || x.name || "Team",record:x.recordSummary || x.team?.record?.summary || "—"}));
+        content.innerHTML = teams.length ? `<div class="standings-table-wrap"><h3>${esc(ranking?.name || "National CFP Rankings")}</h3><table class="standings-table"><thead><tr><th>Rank / Team</th><th>Record</th><th colspan="2">Status</th></tr></thead><tbody>${teams.map(t=>`<tr><td>${t.seed}. ${esc(t.teamName)}</td><td>${esc(t.record)}</td><td colspan="2">National ranking</td></tr>`).join("")}</tbody></table></div><p class="standings-subnote">The conference feed returned an incomplete set; showing the national CFP ranking rather than presenting one conference as the full FBS standings.</p>` : '<div class="empty-state">Full FBS conference standings are unavailable from the current feed.</div>';
+      }
+    } else if (sportId === "tennis") {
+      const data = await espn(API + "tennis/atp/rankings");
+      const ranking = data.rankings?.[0];
+      const athletes = ranking?.ranks || [];
+      content.innerHTML = athletes.length ? `<div class="standings-table-wrap"><h3>${esc(ranking?.name || "ATP Rankings")}</h3><table class="standings-table"><thead><tr><th>Rank / Player</th><th>Points</th><th>Country</th></tr></thead><tbody>${athletes.map(x=>`<tr><td>${Number(x.current ?? x.rank ?? x.ranking)}. ${esc(x.athlete?.displayName || x.athlete?.fullName || x.athlete?.name || "Player")}</td><td>${esc(x.points ?? x.pointsTotal ?? x.pointsEarned ?? "—")}</td><td>${esc(countryName(x))}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty-state">ATP rankings are unavailable right now.</div>';
+    } else if (sportId === "ufc") {
+      const data = await espn(API + "mma/ufc/rankings");
+      const groups = data.rankings || [];
+      const poundForPound = groups.find(g => /men.?s.*pound.?for.?pound|pound.?for.?pound.*men/i.test(g.name || g.shortName || ""));
+      // ESPN's MMA ranking feed has occasionally assigned incorrect rank values
+      // (including placing Kamaru Usman at No. 1). Use the current official UFC
+      // published order as the authority, then enrich rows from ESPN where possible.
+      const officialP4P = [
+        ["Islam Makhachev","Welterweight","170 lbs","29-1-0"],
+        ["Alexander Volkanovski","Featherweight","145 lbs","29-4-0"],
+        ["Petr Yan","Bantamweight","135 lbs","21-5-0"],
+        ["Justin Gaethje","Lightweight","155 lbs","28-5-0"],
+        ["Ilia Topuria","Lightweight","155 lbs","17-1-0"],
+        ["Joshua Van","Flyweight","125 lbs","18-2-0"],
+        ["Ciryl Gane","Heavyweight","265 lbs","15-2-1"],
+        ["Tom Aspinall","Heavyweight","265 lbs","15-3-1"],
+        ["Sean Strickland","Middleweight","185 lbs","31-7-0"],
+        ["Alex Pereira","Heavyweight","265 lbs","14-4-0"],
+        ["Merab Dvalishvili","Bantamweight","135 lbs","21-6-0"],
+        ["Khamzat Chimaev","Middleweight","185 lbs","15-1-0"],
+        ["Arman Tsarukyan","Lightweight","155 lbs","24-3-0"],
+        ["Diego Lopes","Featherweight","145 lbs","29-8-0"],
+        ["Carlos Ulberg","Light Heavyweight","205 lbs","15-1-0"]
+      ];
+      // Current men's UFC titleholders, verified against the UFC rankings snapshot
+      // for Dec 24, 2026. Keep title status separate from P4P rank: being highly
+      // ranked or a former champion must never imply current champion status.
+      // Use "interim" for an interim titleholder if the UFC later designates one.
+      const currentTitleStatus = new Map([
+        ["Islam Makhachev","champion"],
+        ["Alexander Volkanovski","champion"],
+        ["Petr Yan","champion"],
+        ["Justin Gaethje","champion"],
+        ["Joshua Van","champion"],
+        ["Ciryl Gane","champion"],
+        ["Sean Strickland","champion"],
+        ["Carlos Ulberg","champion"]
+      ]);
+      const feedRows = (poundForPound?.ranks || []).map(x => ({
+        entry:x, athlete:x.athlete || x.player || {},
+        name:String((x.athlete || x.player || {}).displayName || (x.athlete || x.player || {}).fullName || (x.athlete || x.player || {}).name || x.displayName || x.name || '').trim()
+      }));
+      const byName = new Map(feedRows.map(x=>[x.name.toLowerCase(),x]));
+      // ESPN exposes fighter records inconsistently across the rankings and athlete
+      // profile payloads. Read the common/v3 athlete profile when the ranking row
+      // does not contain a usable W-L-D summary.
+      const recordCache = new Map();
+      const recordPattern = /^\s*\d+\s*[-–]\s*\d+(?:\s*[-–]\s*\d+)?\s*$/;
+      function findRecord(value, depth=0, seen=new Set()) {
+        if (!value || depth > 7 || typeof value !== 'object' || seen.has(value)) return '';
+        seen.add(value);
+        if (Array.isArray(value)) {
+          for (const item of value) { const result = findRecord(item, depth+1, seen); if (result) return result; }
+          return '';
+        }
+        for (const key of ['summary','recordSummary','displayValue','value']) {
+          const candidate = value[key];
+          if (typeof candidate === 'string' && recordPattern.test(candidate)) return candidate.trim().replace(/[–]/g,'-');
+        }
+        for (const [key, child] of Object.entries(value)) {
+          if (/record|stat|athlete|player|career|overall/i.test(key) || (child && typeof child === 'object')) {
+            const result = findRecord(child, depth+1, seen);
+            if (result) return result;
+          }
+        }
+        return '';
+      }
+      async function getUfcAthleteRecord(found) {
+        const athlete = found?.athlete || {};
+        const entry = found?.entry || {};
+        const direct = findRecord(athlete) || findRecord(entry);
+        if (direct) return direct;
+        let id = athlete.id || entry.athlete?.id || entry.player?.id || entry.athleteId || entry.playerId;
+        if (!id) {
+          const ref = athlete.$ref || entry.athlete?.$ref || entry.$ref || '';
+          const match = String(ref).match(/athletes\/(\d+)/);
+          if (match) id = match[1];
+        }
+        if (!id) return '—';
+        if (!recordCache.has(String(id))) {
+          recordCache.set(String(id), (async () => {
+            try {
+              const profile = await espn('/apis/common/v3/sports/mma/ufc/athletes/' + encodeURIComponent(id));
+              return findRecord(profile) || '—';
+            } catch { return '—'; }
+          })());
+        }
+        return await recordCache.get(String(id));
+      }
+      const rows = (await Promise.all(officialP4P.map(async ([name,division,weight,cbsRecord],i) => {
+        const found = byName.get(name.toLowerCase());
+        const titleStatus = currentTitleStatus.get(name) || "";
+        const champion = titleStatus === "champion";
+        const interim = titleStatus === "interim";
+        // CBS Sports publishes the complete P4P table with W-L-D records together.
+        // Prefer this name-matched record because ESPN's athlete-profile links are
+        // inconsistent for most ranked fighters; retain ESPN as a fallback only.
+        const record = cbsRecord || await getUfcAthleteRecord(found);
+        const statusBadge = champion ? '<span class="ufc-champion-tag">Champion</span>' : interim ? '<span class="ufc-interim-tag">Interim Champion</span>' : '';
+        return `<tr class="${champion || interim ? 'ufc-champion' : ''}"><td>${i+1}. <span class="${champion || interim ? 'ufc-champion-name' : ''}">${esc(name)}</span>${statusBadge}</td><td>${esc(record || '—')}</td><td>${esc(division)} (${esc(weight)})</td></tr>`;
+      }))).join('');
+      content.innerHTML = `<div class="standings-table-wrap"><h3>Men's Pound for Pound — Official Top 15</h3><table class="standings-table ufc-p4p-table"><thead><tr><th>Rank / Fighter</th><th>Record</th><th>Division / Weight Class</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    }
+  } catch (err) {
+    content.innerHTML = `<div class="empty-state">Couldn't load ${esc(sport.name)} standings. Try Refresh all standings. (${esc(err.message)})</div>`;
+  }
+}
+async function loadAllStandings(force=false) {
+  const ids = ["nfl","nba","ncaaf","ufc","tennis"];
+  await Promise.all(ids.map(id=>loadStandingsSport(id,force)));
+  $("standings-updated").textContent = "Updated " + new Date().toLocaleString();
+}
+function openStandings() {
+  $("schedule-page").classList.add("hidden");
+  $("standings-page").classList.add("active");
+  loadAllStandings();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+window.openStandings = openStandings;
 let lastData = {}, lastFailed = false;
 function renderFromCache() {
   const ids = boxes.filter(x => x.checked).map(x => x.value);
@@ -929,13 +1324,13 @@ function renderFromCache() {
     $(id).innerHTML = byDay(events);
     const liveCount = events.filter(e => e.status.type.state === "in").length;
     if (badge) badge.textContent = liveCount ? `(${liveCount} live / ${events.length})` : `(${events.length})`;
-    selectedDayEvents(events).filter(e => passesQuickFilters(e))
+    featuredDayEvents(events).filter(e => passesQuickFilters(e))
       .forEach(e => live.push({e, html: card(e, id)}));
   });
   const rank = x => (pins.has(String(x.e.id)) ? -1 : ({in: 0, pre: 1, post: 2})[x.e.status.type.state]);
   live.sort((a, b) => rank(a) - rank(b) || new Date(a.e.date) - new Date(b.e.date));
   const selected = $("day-select").value;
-  const heading = selected === "all" ? "All next 7 days" : new Date(selected + "T12:00:00").toLocaleDateString(undefined, {weekday:"long", month:"short", day:"numeric"});
+  const heading = selected === "all" ? "today" : new Date(selected + "T12:00:00").toLocaleDateString(undefined, {weekday:"long", month:"short", day:"numeric"});
   $("live-heading").textContent = "On " + heading;
   $("live").innerHTML = live.map(x => x.html).join("") || (!ids.length ? '<div class="empty-state">Tick a sport above to see games.</div>'
     : lastFailed ? ' <div class="empty-state">Games may be missing because some data didn’t load.</div>'
@@ -1012,6 +1407,10 @@ function populateDaySelect() {
 }
 populateDaySelect();
 
+$("open-standings").onclick = openStandings;
+$("back-schedule").onclick = () => { $("standings-page").classList.remove("active"); $("schedule-page").classList.remove("hidden"); window.scrollTo({top:0,behavior:"smooth"}); };
+$("refresh-standings").onclick = () => loadAllStandings(true);
+
 const allLabel = () => $("all").textContent = boxes.every(x => x.checked) ? "Unselect all sports" : "Select all sports";
 boxes.forEach(x => x.onchange = () => { savePrefs(); allLabel(); load(false); });
 $("all").onclick = () => {
@@ -1066,7 +1465,7 @@ function playerStats(data) {
 async function showPlayers(d) {
   const box = d.querySelector(".more"), id = d.dataset.id;
   const metaHtml = d.dataset.meta ? `<div class="meta-line">${esc(d.dataset.meta)}</div>` : "";
-  const stakesHtml = d.dataset.stakesReason ? `<div class="stakes-reason"><strong>${esc(d.dataset.stakesLabel || "GAME STAKES")}</strong>${d.dataset.stakesTeams ? `<div><b>Must-win team${d.dataset.stakesTeams.includes(",") ? "s" : ""}: ${esc(d.dataset.stakesTeams)}</b></div>` : ""}${esc(d.dataset.stakesReason)}</div>` : "";
+  const stakesHtml = d.dataset.stakesReason ? `<div class="stakes-reason"><strong>${esc(d.dataset.stakesLabel || "GAME STAKES")}</strong>${d.dataset.stakesTeams ? `<div><b>Must-win team${d.dataset.stakesTeams.includes(",") ? "s" : ""}: ${esc(d.dataset.stakesTeams)}</b></div>` : ""}${esc(d.dataset.stakesReason)}${d.dataset.conditionalElimination ? `<div class="conditional-elimination"><strong>CONDITIONAL ELIMINATION</strong><div class="condition-copy">${esc(d.dataset.conditionalElimination)}</div></div>` : ""}</div>` : "";
   box.innerHTML = stakesHtml + metaHtml + (cache[id] || "<p>Loading players…</p>");
   try {
     const data = await espn(API + d.dataset.path + "/summary?event=" + id);
